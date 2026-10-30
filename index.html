@@ -33,7 +33,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    button, input { font: inherit; }
+    button, input, textarea { font: inherit; }
     button { color: inherit; }
     a { color: inherit; }
 
@@ -359,6 +359,61 @@
       letter-spacing: .04em;
       text-transform: uppercase;
     }
+    .contact {
+      padding: 30px 5.2% 38px;
+      border-top: 1px solid var(--line);
+      background: #e9eee2;
+    }
+    .contact h2 {
+      margin: 7px 0 18px;
+      font-family: var(--serif);
+      font-size: 30px;
+      font-weight: 500;
+    }
+    .contact-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+      max-width: 680px;
+    }
+    .contact-field { display: grid; gap: 6px; }
+    .contact-field.full-width { grid-column: 1 / -1; }
+    .contact-field label {
+      color: #52635a;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .contact-field input, .contact-field textarea {
+      width: 100%;
+      min-height: 39px;
+      padding: 9px 10px;
+      border: 1px solid #c8d0c3;
+      border-radius: 0;
+      outline: none;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 12px;
+    }
+    .contact-field textarea { min-height: 112px; resize: vertical; }
+    .contact-field input:focus, .contact-field textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 1px var(--green);
+    }
+    .contact-field input:valid, .contact-field textarea:valid { border-color: var(--green); }
+    .contact-field input:invalid:not(:placeholder-shown),
+    .contact-field textarea:invalid:not(:placeholder-shown) { border-color: var(--coral); }
+    .send-button {
+      justify-self: start;
+      min-height: 39px;
+      padding: 0 17px;
+      border: 0;
+      background: var(--green);
+      color: var(--white);
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .send-button:hover { background: var(--ink); }
 
     @media (max-width: 760px) {
       .topbar { min-height: 58px; padding: 0 5%; }
@@ -370,6 +425,7 @@
       .desk { grid-template-columns: minmax(0, 1fr); gap: 17px; padding-top: 14px; }
       .lesson-list { max-height: 280px; }
       .frame-shell { height: 64vh; min-height: 430px; }
+      .contact { padding: 26px 5% 32px; }
     }
     @media (max-width: 420px) {
       .top-note { max-width: 130px; line-height: 1.5; }
@@ -377,6 +433,8 @@
       .preview-head { padding: 9px; }
       .open-link { gap: 5px; padding: 0 7px; font-size: 9px; }
       .footnote { flex-direction: column; gap: 6px; }
+      .contact-form { grid-template-columns: minmax(0, 1fr); }
+      .contact-field.full-width { grid-column: auto; }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -443,6 +501,29 @@
         <span>HTML · CSS · Creative practice</span>
         <span>88 pages, one learning journey</span>
       </footer>
+    </section>
+    <section class="contact" aria-labelledby="contact-title">
+      <p class="section-label">Get in touch</p>
+      <h2 id="contact-title">Send a message</h2>
+      <form class="contact-form">
+        <div class="contact-field">
+          <label for="contact-name">Name</label>
+          <input id="contact-name" name="name" type="text" autocomplete="name" placeholder=" " minlength="2" maxlength="80" required>
+        </div>
+        <div class="contact-field">
+          <label for="contact-email">Email</label>
+          <input id="contact-email" name="email" type="email" autocomplete="email" placeholder=" " maxlength="254" required>
+        </div>
+        <div class="contact-field full-width">
+          <label for="contact-subject">Subject</label>
+          <input id="contact-subject" name="subject" type="text" placeholder=" " minlength="3" maxlength="120" required>
+        </div>
+        <div class="contact-field full-width">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" placeholder=" " minlength="10" maxlength="1000" required></textarea>
+        </div>
+        <button class="send-button" type="submit">Send message</button>
+      </form>
     </section>
   </main>
 
