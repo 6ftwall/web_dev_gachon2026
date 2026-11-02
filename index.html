@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A collection of web development lessons and exercises, organized by week.">
+  <meta name="description" content="A web development learning archive and a featured group project from Gachon University.">
   <title>Web Studies — Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -348,6 +348,67 @@
     }
     .preview-placeholder p { max-width: 275px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
     .preview-placeholder[hidden] { display: none; }
+    .project {
+      padding: 30px 5.2%;
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+    }
+    .project-layout {
+      display: grid;
+      grid-template-columns: minmax(230px, .75fr) minmax(0, 1.25fr);
+      align-items: center;
+      gap: 30px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+    .project-copy h2 {
+      margin: 8px 0 11px;
+      font-family: var(--serif);
+      font-size: clamp(27px, 3vw, 38px);
+      font-weight: 500;
+      line-height: 1.12;
+    }
+    .project-copy > p:not(.section-label) {
+      max-width: 440px;
+      margin: 0;
+      color: #52635a;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .project-link:hover { border-color: var(--green); background: #edf0e8; }
+    .project-link.primary { border-color: var(--green); background: var(--green); color: var(--white); }
+    .project-link.primary:hover { background: var(--ink); }
+    .project-video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid var(--line);
+      background: #18251f;
+    }
+    .project-caption {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 9px;
+      line-height: 1.5;
+    }
     .footnote {
       display: flex;
       justify-content: space-between;
@@ -421,6 +482,8 @@
       .intro { grid-template-columns: 1fr; gap: 19px; padding: 30px 5% 25px; }
       .total { width: max-content; min-width: 130px; padding: 10px 13px; }
       .total strong { font-size: 28px; }
+      .project { padding: 25px 5%; }
+      .project-layout { grid-template-columns: minmax(0, 1fr); gap: 19px; }
       .workspace { padding: 0 5% 30px; }
       .desk { grid-template-columns: minmax(0, 1fr); gap: 17px; padding-top: 14px; }
       .lesson-list { max-height: 280px; }
@@ -455,8 +518,31 @@
         <p>From meaningful HTML to responsive CSS, a collection of lessons and hands-on exercises, gathered in one place.</p>
       </div>
       <div class="total" aria-label="Lesson count">
-        <strong id="total-count">104</strong>
-        <span id="total-label">lessons · 4 weeks</span>
+        <strong id="total-count">143</strong>
+        <span id="total-label">lessons · 9 weeks</span>
+      </div>
+    </section>
+
+    <section class="project" aria-labelledby="project-title">
+      <div class="project-layout">
+        <div class="project-copy">
+          <p class="section-label">Featured group project · Group 15</p>
+          <h2 id="project-title">LANDED</h2>
+          <p>A proposed support platform to help international students find trusted campus guidance, manage everyday tasks and budgets, and build connections in a new country.</p>
+          <div class="project-links">
+            <a class="project-link primary" href="Group%2015_video%20presentation.mp4" target="_blank" rel="noopener">Open MP4 in a new tab</a>
+            <a class="project-link" href="https://drive.google.com/file/d/1U5xJYqcaSSkNkRCzMYltdK63e_80X0EY/view?usp=sharing" target="_blank" rel="noopener">View project proposal</a>
+            <a class="project-link" href="https://drive.google.com/file/d/16Bl8YSYpkxWu2uqT9kNlwi3MLqktjw2x/view?usp=sharing" target="_blank" rel="noopener">Open video in Drive</a>
+          </div>
+        </div>
+        <div>
+          <video class="project-video" controls preload="metadata" playsinline
+            aria-label="Group 15 LANDED project video presentation">
+            <source src="Group%2015_video%20presentation.mp4" type="video/mp4">
+            Your browser does not support MP4 video playback.
+          </video>
+          <p class="project-caption">Group 15 · Video presentation · Use the player controls to watch</p>
+        </div>
       </div>
     </section>
 
@@ -499,7 +585,7 @@
       </div>
       <footer class="footnote">
         <span>HTML · CSS · Creative practice</span>
-        <span>88 pages, one learning journey</span>
+        <span>Lessons, exercises, and projects</span>
       </footer>
     </section>
     <section class="contact" aria-labelledby="contact-title">
@@ -659,6 +745,80 @@
           "topic_10_Bubbling_And_Delegation.js",
           "topic_11_createElement_and_appendChild.js",
           "topic_12_Removing_Elements.js"
+        ]
+      },
+      {
+        label: "Week 4",
+        subject: "DOM Homework",
+        folder: "week_4",
+        files: [
+          "homework_assignment.html"
+        ]
+      },
+      {
+        label: "Week 5",
+        subject: "JavaScript & the DOM",
+        folder: "week 5",
+        files: [
+          "exercise_01_click_counter_with_colour_change.html",
+          "exercise_02_dark_mode_toggle_card.html",
+          "exercise_03_interactive_to-do_list.html",
+          "exercise_04_live_search_filter_advanced.html",
+          "lecture_homework_interactive_color_palette.html",
+          "todo_list_miniproj.html",
+          "topic_01_what_is_the_dom.html",
+          "topic_02_selecting_elements.js",
+          "topic_03_querySelector_and_querySelectorAll.js",
+          "topic_04_textContent_reading_and_writing_text.js",
+          "topic_05_innerHTML_power_and_danger.js",
+          "topic_06_classList_styling_with_javascript.js",
+          "topic_07_addEventListener.js",
+          "topic_08_the_event_object_e.js",
+          "topic_09_e_preventDefault.js",
+          "topic_10_event_bubbling_and_delegation.js",
+          "topic_11_createElement_and_appendChild.js",
+          "topic_12_removing_elements.js"
+        ]
+      },
+      {
+        label: "Week 6",
+        subject: "HTML Forms",
+        folder: "week 6",
+        files: [
+          "Topic_01_Why_Forms.html",
+          "Topic_02_form_elements.html",
+          "Topic_03_Input_Types.html",
+          "random_joke_fetcher.html"
+        ]
+      },
+      {
+        label: "Week 8.1",
+        subject: "Forms & Validation",
+        folder: "week_8_1",
+        files: [
+          "Topic_01_Why_Forms.html",
+          "Topic_02_The_Form_Element.html",
+          "Topic_03_Input_Types.html",
+          "Topic_04_HTML5_Attributes.html",
+          "Topic_05_Labels_&_A11y.html",
+          "Topic_06_Fieldset&Legend.html",
+          "Topic_07_CSS_Pseudoclasses.html",
+          "exercise_01_login_form.html",
+          "exercise_02_validation_attributes.html",
+          "exercise_03_css_valid_invalid_states.html"
+        ]
+      },
+      {
+        label: "Week 8.2",
+        subject: "JavaScript Form Validation",
+        folder: "Week 8_2",
+        files: [
+          "topic_01_novalidate.html",
+          "topic_02_preventDefault_on_submit.html",
+          "topic_03_input_event.html",
+          "topic_04_validity_api.html",
+          "topic_05_setCustomValidity.html",
+          "topic_06_aria-describedby_and_aria-invalid.html"
         ]
       }
     ];
