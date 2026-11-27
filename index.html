@@ -1058,7 +1058,7 @@
       .replace(/\.(?:html|js|doc)$/i, "")
       .replace(/^(?:E\d+_|topic_\d+_)/i, "")
       .replace(/[_-]+/g, " ")
-      .replace(/&amp;/gi, "&")
+      .replace(/&amp;?/gi, "&")
       .replace(/\s+/g, " ")
       .trim()
       .replace(/\b[a-z]/g, (letter) => letter.toUpperCase())
