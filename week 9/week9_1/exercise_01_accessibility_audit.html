@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Homework · Landed Accessibility Audit</title>
+	<style>
+		:root {
+			--ink: #3f4661;
+			--muted: #5a6280;
+			--paper: #f3fbff;
+			--panel: #fffefe;
+			--line: #d8eaf3;
+			--accent: #f1a7bd;
+			--accent-dark: #9c4f6b;
+			--teal: #83bfda;
+			--teal-text: #2b6f8c;
+			--bad: #a3324a;
+			--bad-bg: #fdf0f3;
+			--good: #2f6b4a;
+			--good-bg: #eef8f2;
+			--code-bg: #f6f7fb;
+		}
+		* { box-sizing: border-box; }
+		html { scroll-behavior: smooth; }
+		body {
+			margin: 0;
+			color: var(--ink);
+			background: var(--paper);
+			font-family: Georgia, "Times New Roman", serif;
+			line-height: 1.6;
+		}
+		a { color: var(--accent-dark); }
+		.skip-link {
+			position: absolute; top: 12px; left: 12px; z-index: 10;
+			padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px;
+			color: var(--ink); background: var(--panel);
+			font: .9rem "Trebuchet MS", sans-serif;
+			transform: translateY(-200%);
+		}
+		.skip-link:focus { transform: none; }
+		header {
+			background: linear-gradient(125deg, #bfe5f5 0%, #d9d1f0 58%, #f7cad8 150%);
+		}
+		.wrap { width: min(1040px, calc(100% - 32px)); margin: 0 auto; }
+		header .wrap { padding: 80px 0 40px; }
+		.eyebrow {
+			margin: 0 0 12px;
+			color: #555a8a;
+			font: 700 .78rem/1.2 "Trebuchet MS", sans-serif;
+			letter-spacing: .16em; text-transform: uppercase;
+		}
+		h1 { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; }
+		h2 { margin: 0 0 14px; font-size: 1.6rem; line-height: 1.2; }
+		h3 { margin: 0 0 8px; font-size: 1.15rem; }
+		p { margin: 0 0 12px; }
+		.lead { max-width: 680px; font-size: 1.08rem; }
+		.back-button {
+			position: fixed; top: 20px; left: 20px; z-index: 9;
+			display: inline-flex; width: 96px; height: 40px;
+			align-items: center; justify-content: center;
+			border: 1px solid var(--line); border-radius: 999px;
+			color: var(--ink); background: rgba(255, 254, 254, .92);
+			font: 700 .9rem "Trebuchet MS", sans-serif; cursor: pointer;
+			box-shadow: 0 8px 24px rgba(92, 137, 170, .14);
+		}
+		.back-button:hover, .back-button:focus-visible { border-color: var(--accent-dark); color: var(--accent-dark); }
+		main { padding: 36px 0 64px; }
+		section.card {
+			margin-bottom: 28px; padding: 28px;
+			border: 1px solid var(--line); border-radius: 10px;
+			background: var(--panel);
+			box-shadow: 0 18px 50px rgba(92, 137, 170, .10);
+		}
+		.label {
+			display: inline-block; margin-bottom: 10px;
+			color: var(--teal-text);
+			font: 700 .74rem "Trebuchet MS", sans-serif;
+			letter-spacing: .12em; text-transform: uppercase;
+		}
+		.scores { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin: 18px 0 4px; }
+		.score {
+			display: grid; place-items: center;
+			width: 108px; height: 108px; border-radius: 50%;
+			border: 7px solid; background: var(--panel);
+			font: 700 2rem "Trebuchet MS", sans-serif;
+		}
+		.score.before { color: #8a5a00; border-color: #e8a33d; }
+		.score.after { color: var(--good); border-color: #3fae6f; }
+		.score small { display: block; margin-top: -26px; font-size: .7rem; font-weight: 400; color: var(--muted); }
+		.arrow { font: 1.8rem "Trebuchet MS", sans-serif; color: var(--muted); }
+		.meta {
+			display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 24px;
+			margin: 18px 0 0; padding: 0; list-style: none;
+			font: .9rem "Trebuchet MS", sans-serif;
+		}
+		.meta li { min-width: 0; overflow-wrap: anywhere; }
+		.meta b { display: block; color: var(--muted); font-weight: 400; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+		table { width: 100%; border-collapse: collapse; font: .92rem "Trebuchet MS", sans-serif; }
+		th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+		th { color: var(--muted); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+		.table-scroll { overflow-x: auto; }
+		code, pre { font-family: Consolas, "Courier New", monospace; font-size: .86rem; }
+		code { padding: 1px 5px; border-radius: 4px; background: var(--code-bg); }
+		pre {
+			margin: 0; padding: 14px 16px; overflow-x: auto;
+			border-radius: 8px; background: var(--code-bg); line-height: 1.5;
+		}
+		.diff { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+		.diff > div { min-width: 0; }
+		.diff h4 { margin: 0 0 6px; font: 700 .78rem "Trebuchet MS", sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+		.diff .old h4 { color: var(--bad); }
+		.diff .new h4 { color: var(--good); }
+		.diff .old pre { background: var(--bad-bg); }
+		.diff .new pre { background: var(--good-bg); }
+		.why {
+			margin: 14px 0; padding: 12px 16px;
+			border-left: 4px solid var(--teal); border-radius: 0 8px 8px 0;
+			background: #f1f8fc;
+		}
+		.why p:last-child { margin-bottom: 0; }
+		figure { margin: 16px 0 0; }
+		figure img, figure video {
+			display: block; width: 100%; height: auto;
+			border: 1px solid var(--line); border-radius: 8px; background: #222;
+		}
+		figure img { background: var(--panel); }
+		figcaption { margin-top: 6px; color: var(--muted); font: .85rem "Trebuchet MS", sans-serif; }
+		.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+		.swatches { display: flex; flex-wrap: wrap; gap: 14px; margin: 14px 0; }
+		.swatch {
+			flex: 1 1 220px; padding: 14px 16px;
+			border: 1px solid var(--line); border-radius: 8px; background: var(--paper);
+			font: .9rem "Trebuchet MS", sans-serif;
+		}
+		.swatch .chip { display: inline-block; width: 14px; height: 14px; margin-right: 6px; border-radius: 50%; vertical-align: -2px; }
+		.swatch .sample { margin: 8px 0 4px; font-size: 1rem; }
+		.pill { display: inline-block; padding: 1px 9px; border-radius: 99px; font: 700 .76rem "Trebuchet MS", sans-serif; }
+		.pill.fail { color: var(--bad); background: var(--bad-bg); }
+		.pill.pass { color: var(--good); background: var(--good-bg); }
+		.placeholder {
+			display: grid; place-items: center; min-height: 160px; padding: 20px;
+			border: 2px dashed var(--line); border-radius: 8px;
+			color: var(--muted); text-align: center; font: .92rem "Trebuchet MS", sans-serif;
+		}
+		ol.steps { margin: 0; padding-left: 20px; }
+		ol.steps li { margin-bottom: 6px; }
+		footer { padding: 0 0 36px; color: var(--muted); text-align: center; font: .82rem "Trebuchet MS", sans-serif; }
+		@media (max-width: 720px) {
+			section.card { padding: 20px 16px; }
+			.diff, .pair { grid-template-columns: 1fr; }
+		}
+
+		.score-pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 28px; margin-top: 8px; }
+		.score-pages h3 { margin: 10px 0 0; font: 700 .9rem "Trebuchet MS", sans-serif; color: var(--muted); }
+		.swatch .pill { margin-top: 8px; }
+		figure img.tall { max-width: 640px; margin: 0 auto; }
+		@media print {
+			.no-print, .back-button, .skip-link { display: none !important; }
+			header .wrap { padding: 32px 0 24px; }
+			section.card { box-shadow: none; break-inside: auto; }
+			figure, .diff, table, .why, .swatches { break-inside: avoid; }
+			h2, h3, .label { break-after: avoid; }
+			section.card > .label + h2 + h3 + p, section.card > .label + h2 + p { break-before: avoid; }
+			figure img.tall { max-width: 330px; }
+			body { font-size: 12.5px; line-height: 1.5; }
+			.wrap { width: 100%; }
+			section.card { padding: 18px 20px; margin-bottom: 16px; }
+			.diff, .pair { grid-template-columns: 1fr 1fr !important; }
+			pre { font-size: 10.5px; padding: 10px 12px; }
+			table { font-size: 11.5px; }
+			th, td { padding: 6px 8px; }
+			main { padding: 16px 0 24px; }
+			body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+		}
+	</style>
+</head>
+<body>
+	<a class="skip-link" href="#content">Skip to main content</a>
+	<button class="back-button" type="button" onclick="history.back()">Back</button>
+	<header>
+		<div class="wrap">
+			<p class="eyebrow">Yang Kaijing Charmine · Week 9 · Session 1 · Homework</p>
+			<h1>Team Project Accessibility Audit<br>Landed: Forum &amp; Rewards</h1>
+			<p class="lead">Lighthouse accessibility audit of two pages from our team project, Landed: what failed, what I changed, why I changed it, and the evidence before and after.</p>
+		</div>
+	</header>
+
+	<main id="content" class="wrap" tabindex="-1">
+
+		<section class="card" aria-labelledby="summary-title">
+			<span class="label">Summary</span>
+			<h2 id="summary-title">Both pages: 96 → 100</h2>
+			<div class="score-pages">
+				<div>
+					<h3>forum.html</h3>
+					<div class="scores" aria-label="Forum page Lighthouse accessibility score: 96 before, 100 after">
+						<div class="score before">96<small>before</small></div>
+						<span class="arrow" aria-hidden="true">→</span>
+						<div class="score after">100<small>after</small></div>
+					</div>
+				</div>
+				<div>
+					<h3>rewards.html</h3>
+					<div class="scores" aria-label="Rewards page Lighthouse accessibility score: 96 before, 100 after">
+						<div class="score before">96<small>before</small></div>
+						<span class="arrow" aria-hidden="true">→</span>
+						<div class="score after">100<small>after</small></div>
+					</div>
+				</div>
+			</div>
+			<ul class="meta">
+				<li><b>Project</b>Landed: app for international students (WDP team project)</li>
+				<li><b>Pages audited</b><code>forum.html</code>, <code>rewards.html</code></li>
+				<li><b>Tool</b>Chrome DevTools · Lighthouse</li>
+				<li><b>Category</b>Accessibility only</li>
+				<li><b>Date</b>2 November 2026</li>
+			</ul>
+		</section>
+
+		<section class="card" aria-labelledby="before-title">
+			<span class="label">Step 1–2 · Before</span>
+			<h2 id="before-title">Initial audit and failing items</h2>
+			<p>Both pages scored <strong>96</strong>. On both, the only failing automated audit was <em>"Background and foreground colors do not have a sufficient contrast ratio"</em>. Every other audit passed.</p>
+
+			<h3>Forum page: 11 failing elements</h3>
+			<p>Lighthouse lists each low-contrast text element followed by the card it sits in (<code>div.card.forum-card</code>, <code>div.card</code>, <code>div.card.forum-verified-card</code>). The cards themselves are fine; only the text inside them fails.</p>
+			<div class="table-scroll">
+				<table>
+					<thead><tr><th scope="col">Failing element</th><th scope="col">What it shows</th><th scope="col">Count</th></tr></thead>
+					<tbody>
+						<tr><td><code>div.forum-post-meta</code></td><td>"Housing · 12 replies · 2h ago" under each post</td><td>6</td></tr>
+						<tr><td><code>span.channel-count</code></td><td>Post counts in the Channels card (48, 36, 29, 61)</td><td>4</td></tr>
+						<tr><td><code>p.forum-verified-sub</code></td><td>"Checked by moderators…" text in the Verified answers card</td><td>1</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<figure>
+				<img src="../../images/performance_before_forum.png" alt="Lighthouse report for the forum page showing an accessibility score of 96, with the contrast audit failing on div.forum-post-meta" width="1161" height="850" loading="lazy">
+				<figcaption>Figure 1. Forum page: initial Lighthouse accessibility score of 96. The contrast audit is failing.</figcaption>
+			</figure>
+			<figure class="no-print">
+				<video controls preload="metadata" playsinline aria-label="Screen recording scrolling through all failing elements in the forum page contrast audit">
+					<source src="../../videos/performance_before_video_forum.mp4" type="video/mp4">
+					Your browser does not support the forum accessibility audit video.
+				</video>
+				<figcaption>Figure 2. Forum page: screen recording of all failing elements listed under the contrast audit.</figcaption>
+			</figure>
+
+			<h3>Rewards page: 9 failing elements</h3>
+			<div class="table-scroll">
+				<table>
+					<thead><tr><th scope="col">Failing element</th><th scope="col">What it shows</th><th scope="col">Count</th></tr></thead>
+					<tbody>
+						<tr><td><code>span.badge-count</code></td><td>"· 4 of 8" next to the Badges heading</td><td>1</td></tr>
+						<tr><td><code>span.badge-label.locked-lbl</code></td><td>Names of locked badges: Helper, Settled, Scholar, Local</td><td>4</td></tr>
+						<tr><td><code>p.lb-hint</code></td><td>"140 pts behind #3. Attend 2 events to catch up."</td><td>1</td></tr>
+						<tr><td><code>div.redeem-cost</code></td><td>Points cost of each reward (150, 200, 180 pts)</td><td>3</td></tr>
+					</tbody>
+				</table>
+			</div>
+			<figure>
+				<img src="../../images/performance_before_rewards.png" alt="Lighthouse report for the rewards page showing an accessibility score of 96 and the contrast audit expanded, listing the badge count, four locked badge labels, the leaderboard hint and three reward costs" width="1120" height="856" class="tall" loading="lazy">
+				<figcaption>Figure 3. Rewards page: initial Lighthouse accessibility score of 96, with all 9 failing elements.</figcaption>
+			</figure>
+			<figure class="no-print">
+				<video controls preload="metadata" playsinline aria-label="Screen recording scrolling through all failing elements in the rewards page contrast audit">
+					<source src="../../videos/performance_before_video_rewards.mp4" type="video/mp4">
+					Your browser does not support the rewards accessibility audit video.
+				</video>
+				<figcaption>Figure 4. Rewards page: screen recording of all failing elements listed under the contrast audit.</figcaption>
+			</figure>
+		</section>
+
+		<section class="card" aria-labelledby="cause-title">
+			<span class="label">Root cause</span>
+			<h2 id="cause-title">One colour token was too light</h2>
+			<p>All of the secondary text on both pages uses <code>--mid-blue-2</code> (<code>#5B82E0</code>) from our shared <code>app.css</code>, and the locked badge labels use the even lighter <code>--mid-blue-3</code> (<code>#9DB5EE</code>). Normal-size text needs at least <strong>4.5:1</strong> contrast against its background, and neither colour reaches it.</p>
+			<div class="swatches">
+				<div class="swatch">
+					<span class="chip" style="background:#5B82E0"></span><strong>#5B82E0</strong> <code>--mid-blue-2</code> (before)
+					<span class="pill fail">3.67:1 on white</span> <span class="pill fail">3.42:1 on #F4F7FE</span>
+				</div>
+				<div class="swatch">
+					<span class="chip" style="background:#9DB5EE"></span><strong>#9DB5EE</strong> <code>--mid-blue-3</code> (before)
+					<span class="pill fail">2.04:1 on white</span>
+				</div>
+				<div class="swatch">
+					<span class="chip" style="background:#3A63D0"></span><strong>#3A63D0</strong> <code>--mid-blue-1</code> (after)
+					<p class="sample" style="color:#3A63D0">Housing · 12 replies · 2h ago</p>
+					<span class="pill pass">5.42:1 on white</span> <span class="pill pass">5.05:1 on #F4F7FE</span>
+				</div>
+			</div>
+			<div class="why">
+				<p><strong>Why it matters:</strong> low-contrast text is hard to read for people with low vision or colour-vision deficiency, and for anyone using their phone in bright sunlight. This is exactly the kind of text our users need: reply counts, how many points a reward costs, and how far they are from the next rank. WCAG 2.2 success criterion 1.4.3 Contrast (Minimum), Level AA, requires 4.5:1 for normal text.</p>
+			</div>
+			<p>Instead of inventing a new colour, I used <code>--mid-blue-1</code> (<code>#3A63D0</code>), which is already in our design system one step darker. The text keeps the same blue look and still reads as secondary next to the navy headings.</p>
+		</section>
+
+		<section class="card" aria-labelledby="fixes-title">
+			<span class="label">Step 3 · Overview</span>
+			<h2 id="fixes-title">The seven fixes</h2>
+			<div class="table-scroll">
+				<table>
+					<thead>
+						<tr><th scope="col">#</th><th scope="col">Page</th><th scope="col">Element</th><th scope="col">Background</th><th scope="col">Before</th><th scope="col">After</th></tr>
+					</thead>
+					<tbody>
+						<tr><td>1</td><td>Forum</td><td>Post meta line (<code>.forum-post-meta</code>, 6 posts)</td><td>White</td><td><span class="pill fail">3.67:1</span></td><td><span class="pill pass">5.42:1</span></td></tr>
+						<tr><td>2</td><td>Forum</td><td>Channel post counts (<code>.channel-count</code>, 4 channels)</td><td>White</td><td><span class="pill fail">3.67:1</span></td><td><span class="pill pass">5.42:1</span></td></tr>
+						<tr><td>3</td><td>Forum</td><td>Verified answers text (<code>.forum-verified-sub</code>)</td><td>White</td><td><span class="pill fail">3.67:1</span></td><td><span class="pill pass">5.42:1</span></td></tr>
+						<tr><td>4</td><td>Rewards</td><td>Badge count "· 4 of 8" (<code>.badge-count</code>)</td><td>White</td><td><span class="pill fail">3.67:1</span></td><td><span class="pill pass">5.42:1</span></td></tr>
+						<tr><td>5</td><td>Rewards</td><td>Locked badge names (<code>.locked-lbl</code>, 4 badges)</td><td>White</td><td><span class="pill fail">2.04:1</span></td><td><span class="pill pass">5.42:1</span></td></tr>
+						<tr><td>6</td><td>Rewards</td><td>Leaderboard hint (<code>.lb-hint</code>)</td><td>#F4F7FE</td><td><span class="pill fail">3.42:1</span></td><td><span class="pill pass">5.05:1</span></td></tr>
+						<tr><td>7</td><td>Rewards</td><td>Reward costs (<code>.redeem-cost</code>, 3 rewards)</td><td>White</td><td><span class="pill fail">3.67:1</span></td><td><span class="pill pass">5.42:1</span></td></tr>
+					</tbody>
+				</table>
+			</div>
+			<p style="margin-top:14px"><strong>Where I made the change:</strong> each fix is in a small <code>&lt;style&gt;</code> block in the <code>&lt;head&gt;</code> of that page, not in <code>app.css</code>. Some of these classes (<code>.badge-count</code>, <code>.locked-lbl</code>) are shared with <code>index.html</code> and <code>profile.html</code>, which teammates own, so editing <code>app.css</code> would have changed their pages too. Scoping the fix to my two pages keeps everyone else's work untouched.</p>
+		</section>
+
+		<section class="card" aria-labelledby="forum-fix-title">
+			<span class="label">Fixes 1–3 · forum.html</span>
+			<h2 id="forum-fix-title">Forum page text contrast</h2>
+
+			<h3>What was wrong</h3>
+			<p>The post meta line, the channel counts and the verified-answers description were all set to <code>--mid-blue-2</code> in <code>app.css</code>, which gives only 3.67:1 on the white cards.</p>
+			<div class="diff">
+				<div class="old"><h4>Before (app.css)</h4><pre>.forum-post-meta {
+  font-size: .82rem;
+  color: var(--mid-blue-2);
+}
+.channel-count {
+  font-weight: 800;
+  color: var(--mid-blue-2);
+  font-size: .9rem;
+}
+.forum-verified-sub {
+  font-size: .85rem;
+  color: var(--mid-blue-2);
+  line-height: 1.5;
+}</pre></div>
+				<div class="new"><h4>After (added to forum.html &lt;head&gt;)</h4><pre>&lt;style&gt;
+  /* Post category, replies and time */
+  .forum-post-meta {
+    color: var(--mid-blue-1);
+  }
+
+  /* Post counts in the channel list */
+  .channel-count {
+    color: var(--mid-blue-1);
+  }
+
+  /* "Checked by moderators..." text */
+  .forum-verified-sub {
+    color: var(--mid-blue-1);
+  }
+&lt;/style&gt;</pre></div>
+			</div>
+			<div class="pair">
+				<figure>
+					<img src="../../images/performance_before_forum.png" alt="Forum page before the fix, with light blue post details, channel counts and verified-answers text" width="1161" height="850" loading="lazy">
+					<figcaption>Before: <code>#5B82E0</code>.</figcaption>
+				</figure>
+				<figure>
+					<img src="../../images/performance_after_forum.png" alt="Forum page after the fix, with the same text in a slightly darker blue" width="1318" height="868" loading="lazy">
+					<figcaption>After: <code>#3A63D0</code>. The layout is unchanged and the small text is crisper.</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<section class="card" aria-labelledby="rewards-fix-title">
+			<span class="label">Fixes 4–7 · rewards.html</span>
+			<h2 id="rewards-fix-title">Rewards page text contrast</h2>
+
+			<h3>What was wrong</h3>
+			<p>Three pieces of secondary text used <code>--mid-blue-2</code>. The leaderboard hint was the worst of these at 3.42:1, because it sits on the pale page-background box rather than on white. The locked badge names used <code>--mid-blue-3</code> at only 2.04:1, which is barely readable.</p>
+			<div class="diff">
+				<div class="old"><h4>Before (app.css)</h4><pre>.card-title .badge-count {
+  font-size: .8rem;
+  color: var(--mid-blue-2);
+  font-weight: 500;
+}
+.badge-label.locked-lbl {
+  color: var(--mid-blue-3);
+}
+.lb-hint {
+  font-size: .84rem;
+  color: var(--mid-blue-2);
+  background: var(--page-bg);
+  …
+}
+.redeem-cost {
+  font-size: .82rem;
+  color: var(--mid-blue-2);
+}</pre></div>
+				<div class="new"><h4>After (added to rewards.html &lt;head&gt;)</h4><pre>&lt;style&gt;
+  /* "· 4 of 8" badge count,
+     points cost of each reward */
+  .card-title .badge-count,
+  .redeem-cost {
+    color: var(--mid-blue-1);
+  }
+
+  /* Leaderboard hint on page-bg box */
+  .lb-hint {
+    color: var(--mid-blue-1);
+  }
+
+  /* Locked badge names */
+  .badge-label.locked-lbl {
+    color: var(--mid-blue-1);
+  }
+&lt;/style&gt;</pre></div>
+			</div>
+			<div class="why">
+				<p><strong>Do locked badges still look locked?</strong> Yes. Their names are still lighter than the navy names of earned badges, the badge shapes are still pale with a padlock icon, and each badge already has an <code>aria-label</code> such as "Helper badge – locked". So the locked state never depended on the faint text colour alone.</p>
+			</div>
+			<div class="pair">
+				<figure>
+					<img src="../../images/performance_before_rewards.png" alt="Rewards page before the fix, with very faint locked badge names and light blue badge count, leaderboard hint and reward costs" width="1120" height="856" loading="lazy">
+					<figcaption>Before: locked names at <code>#9DB5EE</code>, other text at <code>#5B82E0</code>.</figcaption>
+				</figure>
+				<figure>
+					<img src="../../images/performance_after_rewards.png" alt="Rewards page after the fix, with the locked badge names and secondary text in a darker blue that is easy to read" width="1168" height="754" loading="lazy">
+					<figcaption>After: all four at <code>#3A63D0</code>. Locked badges are still clearly locked.</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<section class="card" aria-labelledby="after-title">
+			<span class="label">Step 4 · After</span>
+			<h2 id="after-title">Re-run evidence</h2>
+			<p>I re-ran Lighthouse on both pages with the same settings (Accessibility only). The contrast audit now passes on both, and both pages score <strong>100</strong>. Lighthouse lists the remaining items under "Additional items to manually check", which no automated tool can test.</p>
+			<div class="pair">
+				<figure>
+					<img src="../../images/performance_after_forum.png" alt="Lighthouse report for the forum page showing an accessibility score of 100" width="1318" height="868" loading="lazy">
+					<figcaption>Figure 5. Forum page after the fixes: 100.</figcaption>
+				</figure>
+				<figure>
+					<img src="../../images/performance_after_rewards.png" alt="Lighthouse report for the rewards page showing an accessibility score of 100" width="1168" height="754" loading="lazy">
+					<figcaption>Figure 6. Rewards page after the fixes: 100.</figcaption>
+				</figure>
+			</div>
+		</section>
+
+		<section class="card" aria-labelledby="test-title">
+			<span class="label">Checks</span>
+			<h2 id="test-title">How I verified the changes</h2>
+			<ol class="steps">
+				<li>Re-ran Lighthouse in Chrome DevTools on both pages: Accessibility 100, with no failing audits.</li>
+				<li>Checked the new colour <code>#3A63D0</code> with the WCAG contrast formula: 5.42:1 on white cards and 5.05:1 on the <code>#F4F7FE</code> hint box. Both are above 4.5:1.</li>
+				<li>Opened <code>index.html</code> and <code>profile.html</code> to confirm they look exactly as before, since <code>app.css</code> was not edited.</li>
+				<li>Checked visually that layout, spacing and the earned/locked badge distinction are unchanged.</li>
+				<li>Remembered that a score of 100 only covers automated checks. Lighthouse cannot judge things like tab order or whether focus moves to new content, so these still need testing with the keyboard.</li>
+			</ol>
+		</section>
+	</main>
+
+	<footer>Yang Kaijing Charmine · Web Programming (K0126_002) · Gachon University · 2026</footer>
+</body>
+</html>

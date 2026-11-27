@@ -1,0 +1,23 @@
+<link rel="stylesheet" href="../../style.css">
+<button class="back-button" type="button" onclick="history.back()">Back</button>
+<!-- All four cards share .card, one also has .featured -->
+<style>
+  .card {
+    border: 1px solid #ccc;
+    padding: 16px;
+    border-radius: 8px;
+  }
+  .featured {
+    border-color: teal;
+    background: #e6f7f4;
+  }
+  .large { font-size: 1.2em; }
+</style>
+
+<div class="card">HTML Basics</div>
+<div class="card">CSS Styling</div>
+<div class="card featured">JavaScript</div>
+<div class="card featured large">Advanced Project</div>
+
+<!-- Multiple classes on one element -->
+<button class="btn btn-primary btn-large">Submit</button>

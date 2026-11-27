@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic 3 | Props</title>
+  <style>
+    body { max-width: 640px; margin: 2rem auto; font: 1rem/1.5 sans-serif; }
+    .card, .panel { margin: 1rem 0; padding: 1rem; border: 1px solid #ddd; border-radius: 8px; }
+    .panel-body { padding-top: .5rem; }
+    button { margin: .25rem; padding: .5rem .75rem; border: 0; border-radius: 4px; color: white; cursor: pointer; }
+  </style>
+  <style>
+    /* Back button: same look as .back-button in style.css */
+    .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+    .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; }
+    body { padding-top: 76px; }
+  </style>
+</head>
+<body>
+  <button class="back-button" type="button" onclick="history.back()">Back</button>
+  <main id="app"></main>
+  <script>
+    const studentCard = ({ name, year }) => `<div class="card"><h3>${name}</h3><p>Year ${year}</p></div>`;
+    const button = ({ label = 'Click me', color = 'blue', disabled = false }) =>
+      `<button style="background:${color}" ${disabled ? 'disabled' : ''}>${label}</button>`;
+    const panel = ({ title, children }) =>
+      `<div class="panel"><h2>${title}</h2><div class="panel-body">${children}</div></div>`;
+    document.getElementById('app').innerHTML = [
+      studentCard({ name: 'Amir Tashkentov', year: 2 }),
+      studentCard({ name: 'Gulnora Nazarova', year: 3 }),
+      button({}), button({ label: 'Submit' }), button({ label: 'Delete', color: 'red' }),
+      panel({ title: 'Week 11', children: '<p>React session today</p><ul><li>Components</li><li>Props</li></ul>' }),
+    ].join('');
+  </script>
+</body>
+</html>

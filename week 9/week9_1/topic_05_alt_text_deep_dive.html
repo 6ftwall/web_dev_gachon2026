@@ -1,0 +1,34 @@
+<style>
+  /* Back button: same look as .back-button in style.css */
+  .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+  .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; }
+  body { padding-top: 76px; }
+</style>
+<button class="back-button" type="button" onclick="history.back()">Back</button>
+
+<!-- ❌ Missing alt (WCAG failure — worst case) -->
+<img src="profile.jpg">
+
+<!-- ❌ Useless alt (screen reader: "image image") -->
+<img src="profile.jpg" alt="image">
+
+<!-- ❌ Filename as alt (uninformative) -->
+<img src="profile.jpg" alt="profile.jpg">
+
+<!-- ✅ Informational image -->
+<img src="profile.jpg" alt="Kim Jisoo, Web Programming student">
+
+<!-- ✅ Decorative image — empty alt -->
+<img src="decorative-wave.svg" alt="">
+
+<!-- ✅ Linked image — alt describes the link destination -->
+<a href="/home"><img src="logo.png" alt="Gachon University homepage"></a>
+
+<!-- ✅ Complex chart — use figcaption or aria-describedby for longer descriptions -->
+<figure>
+  <img src="chart.png" alt="Enrollment bar chart — see caption below"
+       aria-describedby="chart-desc">
+  <figcaption id="chart-desc">
+    Bar chart: 2024: 1,200 students; 2025: 1,400 students; 2026: 1,476 students.
+  </figcaption>
+</figure>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic 1 | React and JSX</title>
+  <style>
+    body { max-width: 640px; margin: 2rem auto; font: 1rem/1.5 sans-serif; }
+    .app { padding: 1.5rem; border: 1px solid #ddd; border-radius: 8px; }
+    img { max-width: 120px; }
+  </style>
+  <style>
+    /* Back button: same look as .back-button in style.css */
+    .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+    .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; }
+    body { padding-top: 76px; }
+  </style>
+</head>
+<body>
+  <button class="back-button" type="button" onclick="history.back()">Back</button>
+  <main class="app">
+    <h1 id="welcome"></h1>
+    <p id="today"></p>
+    <img src="photo.jpg" alt="Profile">
+  </main>
+  <script>
+    const user = 'Amir';
+    document.getElementById('welcome').textContent = `Welcome, ${user}!`;
+    document.getElementById('today').textContent = `Today: ${new Date().toDateString()}`;
+  </script>
+</body>
+</html>

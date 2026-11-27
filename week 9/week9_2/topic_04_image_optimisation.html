@@ -1,0 +1,26 @@
+<style>
+  /* Back button: same look as .back-button in style.css */
+  .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+  .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; }
+  body { padding-top: 76px; }
+</style>
+<button class="back-button" type="button" onclick="history.back()">Back</button>
+
+<!-- Basic WebP with JPEG fallback -->
+<picture>
+  <source srcset="hero.webp" type="image/webp">
+  <img src="hero.jpg" alt="Campus at sunrise" width="1200" height="600">
+</picture>
+
+<!-- Responsive srcset: browser picks the right size -->
+<img
+  src="photo-800.jpg"
+  srcset="photo-400.jpg 400w,
+          photo-800.jpg 800w,
+          photo-1200.jpg 1200w"
+  sizes="(max-width:600px) 100vw, 800px"
+  alt="Description of image"
+  width="800" height="400">
+
+<!-- Always specify width and height to prevent CLS -->
+<img src="photo.jpg" alt="..." width="800" height="400">

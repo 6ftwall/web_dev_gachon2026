@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercise 4 | Shopping Cart Counter</title>
+  <style>
+    .app { max-width: 600px; margin: 2rem auto; font-family: sans-serif; }
+    .shopping-cart { padding: 1.5rem; border: 1px solid #ddd; border-radius: 8px; }
+    .cart-list { display: grid; gap: 1rem; padding: 0; list-style: none; }
+    .cart-item { display: flex; align-items: center; justify-content: space-between; padding-bottom: 1rem; border-bottom: 1px solid #eee; }
+    .cart-item h2, .cart-item p { margin: 0; }
+    .cart-item p { margin-top: .35rem; color: #666; }
+    .quantity-controls { display: flex; align-items: center; gap: .75rem; }
+    .quantity-controls button { width: 2rem; height: 2rem; font-size: 1.25rem; cursor: pointer; }
+    .cart-total { margin-bottom: 0; text-align: right; font-size: 1.1rem; }
+  </style>
+  <style>
+    /* Back button: same look as .back-button in style.css */
+    .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+    .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; }
+    body { padding-top: 76px; }
+  </style>
+</head>
+<body>
+  <button class="back-button" type="button" onclick="history.back()">Back</button>
+  <main class="app">
+    <section class="shopping-cart">
+      <h1>Shopping Cart</h1>
+      <ul class="cart-list" id="cart-list"></ul>
+      <p class="cart-total">Total: <strong id="cart-total">₩0</strong></p>
+    </section>
+  </main>
+  <script>
+    const items = [
+      { id: 1, name: 'Coffee', price: 4500 },
+      { id: 2, name: 'Sandwich', price: 7000 },
+      { id: 3, name: 'Water', price: 1000 },
+    ];
+    const quantities = { 1: 0, 2: 0, 3: 0 };
+    const formatPrice = (price) => `₩${price.toLocaleString('en-US')}`;
+    const updateQuantity = (id, change) => {
+      quantities[id] = Math.max(0, quantities[id] + change);
+      render();
+    };
+    const render = () => {
+      document.getElementById('cart-list').innerHTML = items.map((item) => `
+        <li class="cart-item">
+          <div><h2>${item.name}</h2><p>${formatPrice(item.price)}</p></div>
+          <div class="quantity-controls">
+            <button type="button" data-id="${item.id}" data-change="-1" aria-label="Decrease ${item.name} quantity">−</button>
+            <span>${quantities[item.id]}</span>
+            <button type="button" data-id="${item.id}" data-change="1" aria-label="Increase ${item.name} quantity">+</button>
+          </div>
+        </li>`).join('');
+      const total = items.reduce((sum, item) => sum + item.price * quantities[item.id], 0);
+      document.getElementById('cart-total').textContent = formatPrice(total);
+      document.querySelectorAll('[data-id]').forEach((button) => {
+        button.addEventListener('click', () => updateQuantity(Number(button.dataset.id), Number(button.dataset.change)));
+      });
+    };
+    render();
+  </script>
+</body>
+</html>

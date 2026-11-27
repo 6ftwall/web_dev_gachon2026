@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic 4 | Multiple State Variables</title>
+  <style>
+    body { max-width: 640px; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.5 sans-serif; }
+    form { display: grid; gap: 6px; max-width: 320px; }
+    input, button { padding: 6px 8px; font: inherit; }
+    .error { margin: 0; color: red; }
+  </style>
+  <style>
+    /* Back button: same look as .back-button in style.css */
+    .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+    .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; }
+    body { padding-top: 76px; }
+  </style>
+</head>
+<body>
+  <button class="back-button" type="button" onclick="history.back()">Back</button>
+  <h1>Multiple State Variables</h1>
+  <p>A component can hold as many separate pieces of state as it needs. Each one is tracked independently.</p>
+  <main id="app"></main>
+  <script>
+    // Separate state variables
+    let name = '';
+    let email = '';
+    let isSubmit = false;
+    let errors = {};
+
+    const app = document.getElementById('app');
+
+    function render() {
+      if (isSubmit) {
+        app.innerHTML = '<p></p>';
+        app.querySelector('p').textContent = `Thank you, ${name}!`;
+        return;
+      }
+      app.innerHTML = `
+        <form novalidate>
+          <input name="name" placeholder="Name" aria-label="Name">
+          ${errors.name ? `<p class="error">${errors.name}</p>` : ''}
+          <input name="email" type="email" placeholder="Email" aria-label="Email">
+          ${errors.email ? `<p class="error">${errors.email}</p>` : ''}
+          <button type="submit">Register</button>
+        </form>`;
+      const form = app.querySelector('form');
+      const nameInput = form.querySelector('[name="name"]');
+      const emailInput = form.querySelector('[name="email"]');
+      nameInput.value = name;
+      emailInput.value = email;
+      nameInput.addEventListener('input', (e) => { name = e.target.value; });
+      emailInput.addEventListener('input', (e) => { email = e.target.value; });
+      form.addEventListener('submit', handleSubmit);
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      const newErrors = {};
+      if (!name) newErrors.name = 'Name is required';
+      if (!email) newErrors.email = 'Email is required';
+
+      if (Object.keys(newErrors).length > 0) {
+        errors = newErrors;
+        render();
+        return;
+      }
+      isSubmit = true;
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>

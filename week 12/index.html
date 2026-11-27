@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Week 12 | React State in HTML</title>
+	<link rel="stylesheet" href="../style.css">
+	<style>
+		.lab-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+		.lab-card { display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 8px; background: var(--panel); box-shadow: var(--shadow); }
+		.lab-card h3 { margin-bottom: 6px; }
+		.lab-card p { color: var(--muted); }
+		.lab-card .file-link { margin-top: auto; padding-top: 8px; }
+		@media (max-width: 620px) { .lab-card { padding: 18px; } }
+	</style>
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<button class="back-button" type="button" onclick="history.back()">Back</button>
+	<header class="site-header">
+		<div class="header-inner">
+			<p class="eyebrow">Yang Kaijing Charmine · Web Programming (K0126_002)</p>
+			<h1>Week 12<br>React State &amp; Effects</h1>
+			<p class="intro">Session 1 covers state with useState, immutable updates, multiple state variables, and lifting state up. Session 2 covers useEffect, cleanup functions, and fetching data. Every page is a standalone HTML file with written JavaScript.</p>
+			<nav class="page-nav" aria-label="Course navigation">
+				<a href="../index.html">Course home</a>
+				<a href="../week2/index.html">Week 2 · HTML</a>
+				<a href="../week3/index.html">Week 3 · CSS</a>
+				<a href="../week5/index.html">Week 5 · DOM &amp; JS</a>
+				<a href="../week7/index.html">Week 7 · Fetch API</a>
+				<a href="../week8/index.html">Week 8 · Forms</a>
+				<a href="../week9/index.html">Week 9 · Accessibility</a>
+				<a href="../week10/index.html">Week 10 · Git &amp; Pages</a>
+				<a href="../week11/index.html">Week 11 · React</a>
+				<a href="index.html" aria-current="page">Week 12 · React State</a>
+			</nav>
+		</div>
+	</header>
+	<main id="main-content" tabindex="-1">
+		<section class="resource-panel project-panel" aria-labelledby="topics-title">
+			<h2 id="topics-title">Topics</h2>
+			<p>Each topic is a standalone HTML file with its script written inside the page.</p>
+			<div class="lab-grid" id="topic-list"></div>
+		</section>
+
+		<div class="section-lead"><div><h2>Exercises</h2><p>Each exercise is its own HTML file.</p></div><div class="legend" aria-label="Exercise status"><span>Interactive</span></div></div>
+		<section class="week-list session-list" id="session-list" aria-label="Week 12 exercise sessions"></section>
+	</main>
+	<footer>Yang Kaijing Charmine · Web Programming (K0126_002) · Gachon University · 2026</footer>
+	<script>
+		// The files for this week. Each entry links to its own standalone HTML file.
+		const weekFiles = {
+			"topics": [
+				{
+					"id": "topic-what-is-state",
+					"title": "Topic 1 · What is state?",
+					"description": "Props are passed in and read-only; state is owned by the component and changes over time.",
+					"href": "week12_1/topic_01_what_is_state.html"
+				},
+				{
+					"id": "topic-usestate-syntax",
+					"title": "Topic 2 · useState syntax",
+					"description": "A value and its setter, initial state types, and lazy initial state.",
+					"href": "week12_1/topic_02_usestate_syntax.html"
+				},
+				{
+					"id": "topic-updating-state",
+					"title": "Topic 3 · Updating state",
+					"description": "Never mutate state; copy objects and arrays, and use functional updates.",
+					"href": "week12_1/topic_03_updating_state.html"
+				},
+				{
+					"id": "topic-multiple-state",
+					"title": "Topic 4 · Multiple state variables",
+					"description": "A registration form that tracks name, email, errors, and submission separately.",
+					"href": "week12_1/topic_04_multiple_state_variables.html"
+				},
+				{
+					"id": "topic-lifting-state",
+					"title": "Topic 5 · Lifting state up",
+					"description": "A parent holds shared state for a Celsius input and a Fahrenheit display.",
+					"href": "week12_1/topic_05_lifting_state_up.html"
+				}
+			],
+			"sessions": [
+				{
+					"name": "Session 1",
+					"files": [
+						{
+							"id": "exercise-toggle-detail",
+							"title": "Exercise 1 · Toggle detail",
+							"description": "Show and hide a paragraph using boolean state.",
+							"href": "week12_1/exercise_01_toggle_detail.html"
+						},
+						{
+							"id": "exercise-task-list",
+							"title": "Exercise 2 · Task list",
+							"description": "Add and remove tasks stored in an array.",
+							"href": "week12_1/exercise_02_task_list.html"
+						},
+						{
+							"id": "exercise-score-board",
+							"title": "Exercise 3 · Score board",
+							"description": "Two player scores lifted into a parent that shows the combined total.",
+							"href": "week12_1/exercise_03_score_board.html"
+						},
+						{
+							"id": "exercise-shopping-cart",
+							"title": "Exercise 4 · Shopping cart counter",
+							"description": "Adjust item quantities and calculate the cart total.",
+							"href": "week12_1/exercise_04_shopping_cart_counter.html"
+						},
+						{
+							"id": "exercise-counter-history",
+							"title": "Exercise 5 · Counter with history (code challenge)",
+							"description": "A counter that remembers its last 5 values and can undo back through them.",
+							"href": "week12_1/exercise_05_counter_with_history.html"
+						},
+						{
+							"id": "homework-shopping-cart",
+							"title": "Homework · Interactive shopping cart",
+							"description": "One homework in five sections: product list, add/remove buttons, cart sidebar, quantity controls, and the ShoppingCart component.",
+							"href": "week12_1/homework_interactive_shopping_cart.html"
+						}
+					]
+				},
+				{
+					"name": "Session 2",
+					"files": [
+						{
+							"id": "s2-topic-01-what-is-a-side-effect",
+							"title": "Topic 1 · What is a Side Effect?",
+							"description": "What counts as a side effect and why it runs outside rendering.",
+							"href": "week12_2/topic_01_what_is_a_side_effect.html"
+						},
+						{
+							"id": "s2-topic-02-useeffect-syntax-and-dependency-array",
+							"title": "Topic 2 · useEffect Syntax & Dependency Array",
+							"description": "useEffect syntax and how the dependency array controls when it runs.",
+							"href": "week12_2/topic_02_useeffect_syntax_and_dependency_array.html"
+						},
+						{
+							"id": "s2-topic-03-cleanup-functions",
+							"title": "Topic 3 · Cleanup Functions",
+							"description": "Cleanup functions that undo timers, listeners and requests.",
+							"href": "week12_2/topic_03_cleanup_functions.html"
+						},
+						{
+							"id": "s2-topic-04-data-fetching-pattern",
+							"title": "Topic 4 · Data Fetching Pattern",
+							"description": "The loading / error / data pattern for fetching inside an effect.",
+							"href": "week12_2/topic_04_data_fetching_pattern.html"
+						},
+						{
+							"id": "s2-topic-05-common-patterns",
+							"title": "Topic 5 · Common Patterns",
+							"description": "Everyday effect patterns such as syncing, subscribing and persisting.",
+							"href": "week12_2/topic_05_common_patterns.html"
+						},
+						{
+							"id": "s2-topic-06-useeffect-cheat-sheet",
+							"title": "Topic 6 · useEffect Cheat Sheet",
+							"description": "A one-page summary of useEffect rules and patterns.",
+							"href": "week12_2/topic_06_useeffect_cheat_sheet.html"
+						},
+						{
+							"id": "s2-exercises-01-effect-syntax-mount-cleanup",
+							"title": "Exercise 1 · useEffect Syntax: Mount and Cleanup",
+							"description": "useEffect Syntax: Mount and Cleanup",
+							"href": "week12_2/exercises_01_effect_syntax_mount_cleanup.html"
+						},
+						{
+							"id": "s2-exercises-02-dependency-patterns",
+							"title": "Exercise 2 · The Three Dependency Patterns",
+							"description": "The Three Dependency Patterns",
+							"href": "week12_2/exercises_02_dependency_patterns.html"
+						},
+						{
+							"id": "s2-exercises-03-fetching-data-on-mount",
+							"title": "Exercise 3 · Fetching Data on Mount",
+							"description": "Fetching Data on Mount",
+							"href": "week12_2/exercises_03_fetching_data_on_mount.html"
+						},
+						{
+							"id": "s2-exercises-04-async-await-inside-an-effect",
+							"title": "Exercise 4 · async/await Inside an Effect",
+							"description": "async/await Inside an Effect",
+							"href": "week12_2/exercises_04_async_await_inside_an_effect.html"
+						},
+						{
+							"id": "s2-exercises-05-cleanup-timer-live-clock",
+							"title": "Exercise 5 · Cleanup: Timer (Live Clock)",
+							"description": "Cleanup: Timer (Live Clock)",
+							"href": "week12_2/exercises_05_cleanup_timer_live_clock.html"
+						},
+						{
+							"id": "s2-exercises-06-cleanup-abort-controller",
+							"title": "Exercise 6 · Cleanup: AbortController",
+							"description": "Cleanup: AbortController",
+							"href": "week12_2/exercises_06_cleanup_abort_controller.html"
+						},
+						{
+							"id": "s2-exercises-07-code-challenge-github-user-lookup",
+							"title": "Exercise 7 · Code Challenge: GitHub User Lookup",
+							"description": "Code Challenge: GitHub User Lookup",
+							"href": "week12_2/exercises_07_code_challenge_github_user_lookup.html"
+						},
+						{
+							"id": "s2-exercises-08-race-condition-and-the-fix",
+							"title": "Exercise 8 · Race Condition and the Fix",
+							"description": "Race Condition and the Fix",
+							"href": "week12_2/exercises_08_race_condition_and_the_fix.html"
+						},
+						{
+							"id": "s2-exercises-09-localstorage-persistence",
+							"title": "Exercise 9 · localStorage Persistence",
+							"description": "localStorage Persistence",
+							"href": "week12_2/exercises_09_localstorage_persistence.html"
+						},
+						{
+							"id": "s2-exercises-10-document-title-sync",
+							"title": "Exercise 10 · Document Title Sync",
+							"description": "Document Title Sync",
+							"href": "week12_2/exercises_10_document_title_sync.html"
+						},
+						{
+							"id": "s2-exercises-11-gotcha-infinite-loop",
+							"title": "Exercise 11 · Gotcha: Infinite Loop",
+							"description": "Gotcha: Infinite Loop",
+							"href": "week12_2/exercises_11_gotcha_infinite_loop.html"
+						},
+						{
+							"id": "s2-exercises-12-you-might-not-need-an-effect",
+							"title": "Exercise 12 · You Might Not Need an Effect",
+							"description": "You Might Not Need an Effect",
+							"href": "week12_2/exercises_12_you_might_not_need_an_effect.html"
+						},
+						{
+							"id": "s2-exercises-13-practice-challenge-github-profile",
+							"title": "Exercise 13 · Practice Challenge: GitHubProfile",
+							"description": "Practice Challenge: GitHubProfile",
+							"href": "week12_2/exercises_13_practice_challenge_github_profile.html"
+						},
+						{
+							"id": "s2-homework-01-weather-dashboard-starter",
+							"title": "Homework 01 · Weather Dashboard Starter",
+							"description": "Weather Dashboard Starter",
+							"href": "week12_2/homework_01_weather_dashboard_starter.html"
+						},
+						{
+							"id": "s2-homework-02-city-search",
+							"title": "Homework 02 · City Search (TODO 1)",
+							"description": "City Search (TODO 1)",
+							"href": "week12_2/homework_02_city_search.html"
+						},
+						{
+							"id": "s2-homework-03-weather-code-descriptions",
+							"title": "Homework 03 · Weather Code Descriptions (TODO 2)",
+							"description": "Weather Code Descriptions (TODO 2)",
+							"href": "week12_2/homework_03_weather_code_descriptions.html"
+						},
+						{
+							"id": "s2-homework-04-geolocation-bonus",
+							"title": "Homework 04 · Geolocation (TODO 3, Bonus)",
+							"description": "Geolocation (TODO 3, Bonus)",
+							"href": "week12_2/homework_04_geolocation_bonus.html"
+						},
+						{
+							"id": "s2-homework-05-weather-dashboard-component",
+							"title": "Homework 05 · WeatherDashboard Component",
+							"description": "WeatherDashboard Component",
+							"href": "week12_2/homework_05_weather_dashboard_component.html"
+						}
+					]
+				}
+			]
+		};
+
+		const fileCard = (file) => `
+			<article class="lab-card" id="${file.id}">
+				<h3>${file.title}</h3>
+				<p>${file.description}</p>
+				<p class="file-link"><a href="${encodeURI(file.href)}">Open HTML file</a></p>
+			</article>`;
+
+		document.getElementById("topic-list").innerHTML = weekFiles.topics.map(fileCard).join("");
+
+		document.getElementById("session-list").innerHTML = weekFiles.sessions.map((session, index) => `
+			<details id="session-${index + 1}" class="week session-details" open>
+				<summary><span class="week-number">${index + 1}</span><span class="week-title"><h3>${session.name}</h3><p>${session.files.length} file${session.files.length === 1 ? "" : "s"}</p></span></summary>
+				<div class="sessions"><div class="lab-grid">${session.files.map(fileCard).join("")}</div></div>
+			</details>`).join("");
+	</script>
+</body>
+</html>

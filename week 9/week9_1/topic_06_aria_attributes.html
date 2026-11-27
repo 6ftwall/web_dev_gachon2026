@@ -1,0 +1,40 @@
+<style>
+  /* Back button: same look as .back-button in style.css */
+  .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+  .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; }
+  body { padding-top: 76px; }
+</style>
+<button class="back-button" type="button" onclick="history.back()">Back</button>
+
+<!-- First rule of ARIA: don't use ARIA if native HTML can do it -->
+
+<!-- aria-label: icon-only button -->
+<button aria-label="Search">
+  <svg aria-hidden="true">...</svg>
+</button>
+
+<!-- aria-describedby: form field with hint -->
+<label for="email">Email address</label>
+<input type="email" id="email"
+       aria-describedby="email-hint"
+       aria-required="true">
+<p id="email-hint">We will send a verification link here.</p>
+
+<!-- aria-hidden: hide a decorative icon next to text -->
+<a href="/"><span aria-hidden="true">🏠</span> Home</a>
+
+<!-- aria-live: live status region -->
+<div aria-live="polite" aria-atomic="true" id="status">
+  <!-- JS updates this div — screen reader announces changes -->
+</div>
+
+<!-- aria-expanded: accordion / disclosure pattern -->
+<button aria-expanded="false" aria-controls="faq-1">
+  What is accessibility?
+</button>
+<div id="faq-1" hidden>
+  Accessibility means designing for everyone...
+</div>
+
+<!-- role: only when no native element exists -->
+<div role="alert">Form saved!</div>

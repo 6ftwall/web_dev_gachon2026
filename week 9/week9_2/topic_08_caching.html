@@ -1,0 +1,25 @@
+<style>
+  /* Back button: same look as .back-button in style.css */
+  .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+  .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; }
+  body { padding-top: 76px; }
+</style>
+<button class="back-button" type="button" onclick="history.back()">Back</button>
+
+/* Server response headers — set by your server (Apache/Nginx/Node) */
+
+// Cache for 1 year — for versioned files (CSS/JS with hash in filename)
+Cache-Control: public, max-age=31536000, immutable
+
+// Cache for 1 hour — for frequently updated content
+Cache-Control: public, max-age=3600
+
+// No cache — for HTML pages that must always be fresh
+Cache-Control: no-store
+
+/* Cache Busting — add version hash to filenames */
+/* When you update the file, the hash changes → new URL → browser downloads fresh */
+<link rel="stylesheet" href="styles.a3f9c2b1.css">
+<script src="app.d8e4f2a9.js" defer></script>
+
+/* Build tools (Vite, webpack) add these hashes automatically */

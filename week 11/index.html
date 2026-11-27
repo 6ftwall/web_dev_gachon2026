@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Week 11 | React Components in HTML</title>
+	<link rel="stylesheet" href="../style.css">
+	<style>
+		.lab-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+		.lab-card { display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 8px; background: var(--panel); box-shadow: var(--shadow); }
+		.lab-card h3 { margin-bottom: 6px; }
+		.lab-card p { color: var(--muted); }
+		.lab-card .file-link { margin-top: auto; padding-top: 8px; }
+		@media (max-width: 620px) { .lab-card { padding: 18px; } }
+	</style>
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+	<button class="back-button" type="button" onclick="history.back()">Back</button>
+	<header class="site-header">
+		<div class="header-inner">
+			<p class="eyebrow">Yang Kaijing Charmine · Web Programming (K0126_002)</p>
+			<h1>Week 11<br>React Components</h1>
+			<p class="intro">A browser-ready HTML lab that demonstrates JSX ideas, reusable components, props, lists, and composition with written JavaScript.</p>
+			<nav class="page-nav" aria-label="Course navigation">
+				<a href="../index.html">Course home</a>
+				<a href="../week2/index.html">Week 2 · HTML</a>
+				<a href="../week3/index.html">Week 3 · CSS</a>
+				<a href="../week5/index.html">Week 5 · DOM &amp; JS</a>
+				<a href="../week7/index.html">Week 7 · Fetch API</a>
+				<a href="../week8/index.html">Week 8 · Forms</a>
+				<a href="../week9/index.html">Week 9 · Accessibility</a>
+				<a href="../week10/index.html">Week 10 · Git &amp; Pages</a>
+				<a href="index.html" aria-current="page">Week 11 · React</a>
+				<a href="../week12/index.html">Week 12 · React State</a>
+			</nav>
+		</div>
+	</header>
+	<main id="main-content" tabindex="-1">
+		<section class="resource-panel project-panel" aria-labelledby="topics-title">
+			<h2 id="topics-title">Topics</h2>
+			<p>Each topic is a standalone HTML file with its script written inside the page.</p>
+			<div class="lab-grid" id="topic-list"></div>
+		</section>
+
+		<div class="section-lead"><div><h2>Exercises</h2><p>Each exercise is its own HTML file.</p></div><div class="legend" aria-label="Exercise status"><span>Interactive</span></div></div>
+		<section class="week-list session-list" id="session-list" aria-label="Week 11 exercise sessions"></section>
+	</main>
+	<footer>Yang Kaijing Charmine · Web Programming (K0126_002) · Gachon University · 2026</footer>
+	<script>
+		// The files for this week. Each entry links to its own standalone HTML file.
+		const weekFiles = {
+			"topics": [
+				{
+					"id": "topic-react-jsx",
+					"title": "Topic 1 · React and JSX",
+					"description": "JSX describes a user interface with a readable, HTML-like syntax.",
+					"href": "week11_2/topic_01_react_and_jsx.html"
+				},
+				{
+					"id": "topic-functional-components",
+					"title": "Topic 2 · Functional components",
+					"description": "A function can return a reusable piece of interface.",
+					"href": "week11_2/topic_02_functional_components.html"
+				},
+				{
+					"id": "topic-props",
+					"title": "Topic 3 · Props",
+					"description": "Props are values passed into a component to customise its output.",
+					"href": "week11_2/topic_03_props.html"
+				},
+				{
+					"id": "topic-lists",
+					"title": "Topic 4 · Lists and conditional rendering",
+					"description": "Data becomes a list, while a condition controls what is shown.",
+					"href": "week11_2/topic_04_lists_and_conditional_rendering.html"
+				},
+				{
+					"id": "topic-composition",
+					"title": "Topic 5 · Component composition",
+					"description": "Small pieces are combined into a larger card or page.",
+					"href": "week11_2/topic_05_component_composition.html"
+				}
+			],
+			"sessions": [
+				{
+					"name": "Friday exercises",
+					"files": [
+						{
+							"id": "exercise-profile-card",
+							"title": "Exercise 1 · Profile card",
+							"description": "A reusable profile card built from props.",
+							"href": "week11_1/exercise_01_profile_card.html"
+						},
+						{
+							"id": "exercise-notifications",
+							"title": "Exercise 2 · Notification list",
+							"description": "A list component that renders notification items.",
+							"href": "week11_1/exercise_02_notification_list.html"
+						},
+						{
+							"id": "exercise-card-children",
+							"title": "Exercise 3 · Card children",
+							"description": "A reusable card that wraps any content passed into it.",
+							"href": "week11_1/exercise_03_card_children.html"
+						},
+						{
+							"id": "exercise-course-catalog",
+							"title": "Exercise 4 · Course catalog",
+							"description": "A catalog composed of course card components.",
+							"href": "week11_1/exercise_04_course_catalog.html"
+						}
+					]
+				},
+				{
+					"name": "Monday exercises",
+					"files": [
+						{
+							"id": "exercise-student-card",
+							"title": "Exercise 1 · Student card",
+							"description": "A compact student card component.",
+							"href": "week11_2/exercise_01_student_card.html"
+						},
+						{
+							"id": "exercise-student-profile",
+							"title": "Homework · Student profile card",
+							"description": "A student profile card built from props.",
+							"href": "week11_2/homework_01_task11_student_profile_card.html"
+						},
+						{
+							"id": "exercise-portfolio-changes",
+							"title": "Portfolio website changes",
+							"description": "How React-inspired ideas were applied to the portfolio website.",
+							"href": "week11_2/portfolio-website-changes.html"
+						}
+					]
+				}
+			]
+		};
+
+		const fileCard = (file) => `
+			<article class="lab-card" id="${file.id}">
+				<h3>${file.title}</h3>
+				<p>${file.description}</p>
+				<p class="file-link"><a href="${encodeURI(file.href)}">Open HTML file</a></p>
+			</article>`;
+
+		document.getElementById("topic-list").innerHTML = weekFiles.topics.map(fileCard).join("");
+
+		document.getElementById("session-list").innerHTML = weekFiles.sessions.map((session, index) => `
+			<details id="session-${index + 1}" class="week session-details" open>
+				<summary><span class="week-number">${index + 1}</span><span class="week-title"><h3>${session.name}</h3><p>${session.files.length} file${session.files.length === 1 ? "" : "s"}</p></span></summary>
+				<div class="sessions"><div class="lab-grid">${session.files.map(fileCard).join("")}</div></div>
+			</details>`).join("");
+	</script>
+</body>
+</html>

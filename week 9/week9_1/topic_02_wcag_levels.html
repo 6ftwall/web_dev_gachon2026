@@ -1,0 +1,30 @@
+<style>
+  /* Back button: same look as .back-button in style.css */
+  .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+  .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; }
+  body { padding-top: 76px; }
+</style>
+<button class="back-button" type="button" onclick="history.back()">Back</button>
+
+<!-- WCAG levels: A = minimum, AA = standard target, AAA = enhanced -->
+<!-- POUR: Perceivable, Operable, Understandable, Robust -->
+
+<!-- A (1.1.1) Non-text content: every image has an alt attribute -->
+<img src="campus.jpg" alt="Gachon University main building">
+
+<!-- A (2.1.1) Keyboard: all functionality works with the keyboard -->
+<button type="button" onclick="openMenu()">Menu</button>
+
+<!-- AA (1.4.3) Contrast: normal text at least 4.5:1 -->
+<p style="color: #595959; background: #ffffff;">7.0:1 on white</p>
+
+<!-- AA (2.4.7) Focus visible: keyboard focus indicator is visible -->
+<style>
+  :focus-visible { outline: 3px solid #1a7f5a; outline-offset: 3px; }
+</style>
+
+<!-- AAA (1.4.6) Enhanced contrast: 7:1 for text -->
+<p style="color: #1a1a1a; background: #ffffff;">17.4:1 on white</p>
+
+<!-- AAA (2.4.9) Link purpose: link text alone describes the destination -->
+<a href="/week9/">Week 9 accessibility materials</a>  <!-- not "click here" -->

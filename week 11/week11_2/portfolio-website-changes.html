@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="A summary of the React-inspired changes made to Charmine Yang's portfolio website.">
+	<title>Portfolio Website Changes | Week 11</title>
+	<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to content</a>
+	<button class="back-button" type="button" onclick="history.back()">Back</button>
+	<header class="site-header">
+		<div class="header-inner">
+			<p class="eyebrow">Week 11 · Session 2</p>
+			<h1>Portfolio Website<br>Changes</h1>
+			<p class="intro">A record of the React-inspired ideas applied to Yang Kaijing Charmine's portfolio website.</p>
+			<nav class="page-nav" aria-label="Course navigation">
+				<a href="../../index.html">Course home</a>
+				<a href="../../week2/index.html">Week 2 · HTML</a>
+				<a href="../../week3/index.html">Week 3 · CSS</a>
+				<a href="../../week5/index.html">Week 5 · DOM &amp; JS</a>
+				<a href="../../week7/index.html">Week 7 · Fetch API</a>
+				<a href="../../week8/index.html">Week 8 · Forms</a>
+				<a href="../../week9/index.html">Week 9 · Accessibility</a>
+				<a href="../../week10/index.html">Week 10 · Git &amp; Pages</a>
+				<a href="../index.html">Week 11 · React</a>
+			</nav>
+		</div>
+	</header>
+	<main id="main-content" tabindex="-1">
+		<section class="resource-panel project-panel" aria-labelledby="changes-title">
+			<h2 id="changes-title">What changed</h2>
+			<p>The portfolio remains a static HTML, CSS, and JavaScript site, so these concepts are implemented with framework-free JavaScript rather than adding a React build step.</p>
+			<div class="resource-list">
+				<article class="resource-panel">
+					<h3>1. State and event-driven updates</h3>
+					<p>The project explorer stores the active tab, search query, and selected skill in one state object. User actions update that state and re-render the visible interface.</p>
+				</article>
+				<article class="resource-panel">
+					<h3>2. Functional components and props</h3>
+					<p><code>createTagButton(tag, selected)</code> is a reusable component-like function. Its parameters act like props, producing consistently configured filter buttons.</p>
+				</article>
+				<article class="resource-panel">
+					<h3>3. List rendering</h3>
+					<p>Skill filters are derived from the existing card data and rendered from a unique, sorted list, similar to React's <code>.map()</code> pattern.</p>
+				</article>
+				<article class="resource-panel">
+					<h3>4. Conditional rendering</h3>
+					<p>The explorer shows only the active tab, hides cards that do not match, and creates an empty-state message when no work matches the current filters.</p>
+				</article>
+				<article class="resource-panel">
+					<h3>5. Component composition</h3>
+					<p>The explorer combines tabs, a search control, skill filters, status text, cards, and an empty state, each handled by a focused part of the render flow.</p>
+				</article>
+				<article class="resource-panel">
+					<h3>6. Files changed</h3>
+					<p><code>index.html</code> adds the explorer interface and navigation link. <code>js/main.js</code> adds the state and rendering logic. <code>css/style.css</code> styles the controls and empty state.</p>
+				</article>
+			</div>
+		</section>
+	</main>
+	<footer>Yang Kaijing Charmine · Web Programming (K0126_002) · Gachon University · 2026</footer>
+</body>
+</html>

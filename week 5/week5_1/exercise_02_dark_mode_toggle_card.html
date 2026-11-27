@@ -1,0 +1,48 @@
+<link rel="stylesheet" href="../../style.css">
+<!DOCTYPE html>
+<html><body style="font-family:system-ui;padding:24px;display:flex;justify-content:center">
+	<button class="back-button" type="button" onclick="history.back()">Back</button>
+  <style>
+    .card {
+      padding: 24px; border-radius: 16px; width: 260px;
+      background: #f0f4ff; border: 2px solid #c8d4f0;
+      text-align: center; transition: all 0.3s;
+    }
+    .card.dark {
+      background: #1a2340; border-color: #3a4a70;
+      color: white;
+    }
+    .avatar {
+      width: 70px; height: 70px; border-radius: 50%;
+      background: #1a56db; display: inline-flex;
+      align-items: center; justify-content: center;
+      font-size: 32px; margin-bottom: 12px;
+    }
+    button { padding: 8px 20px; border-radius: 20px; cursor: pointer; border: none; margin-top: 14px; font-weight: bold; }
+  </style>
+
+  <div id="card" class="card">
+    <div class="avatar">👩‍💻</div>
+    <h2>Kim Jisoo</h2>
+    <p>Web Programming Student</p>
+    <button id="toggle-btn">🌙 Dark Mode</button>
+  </div>
+
+  <script>
+    // YOUR CODE HERE
+    // 1. Select #card and #toggle-btn
+    const card = document.getElementById('card');
+    const toggleBtn = document.getElementById('toggle-btn');
+    // 2. Add click listener to toggle-btn
+    toggleBtn.addEventListener('click', () => {
+    // 3. Inside: toggle the 'dark' class on the card
+      card.classList.toggle('dark');
+    // 4. Update button text: '☀️ Light Mode' or '🌙 Dark Mode'
+      if (card.classList.contains('dark')) {
+        toggleBtn.textContent = '☀️ Light Mode';
+      } else {
+        toggleBtn.textContent = '🌙 Dark Mode';
+      }
+    })
+  </script>
+</body></html>
