@@ -25,7 +25,7 @@
       isLoggedIn ? `<h1>Welcome back, ${username}!</h1><button>Log out</button>` : '<h1>Please log in</h1>';
     const dashboard = ({ isAdmin }) => isAdmin ? '<p>Admin panel</p>' : '<p>Access denied</p>';
     document.getElementById('app').innerHTML =
-      courseList() + userGreeting({ isLoggedIn: true, username: 'Charmine' }) +
+      courseList() + userGreeting({ isLoggedIn: true, username: 'Jaren' }) +
       userGreeting({ isLoggedIn: false }) + dashboard({ isAdmin: true }) + dashboard({ isAdmin: false });
   </script>
 </body>
