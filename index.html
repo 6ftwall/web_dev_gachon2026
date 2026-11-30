@@ -137,17 +137,15 @@
 
     .workspace { padding: 0 5.2% 44px; }
     .week-nav {
-      display: flex;
-      align-items: stretch;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 5px;
       padding: 17px 0 13px;
       border-bottom: 1px solid var(--line);
-      overflow-x: auto;
     }
     .week-button {
       position: relative;
-      flex: 0 0 auto;
-      min-width: 145px;
+      min-width: 0;
       padding: 10px 14px 11px;
       border: 1px solid transparent;
       background: transparent;
@@ -921,7 +919,6 @@
         subject: "Accessibility Audit",
         folder: "week 9/week9_1",
         files: [
-          "exercise_01_accessibility_audit.html",
           "exercise_02_fix_div_to_button.html",
           "exercise_03_add_alt_text.html",
           "exercise_04_lighthouse_and_fix.html",
@@ -933,7 +930,8 @@
           "topic_06_aria_attributes.html",
           "topic_07_keyboard_navigation.html",
           "topic_08_color_contrast.html",
-          "topic_09_lighthouse_audit.html"
+          "topic_09_lighthouse_audit.html",
+          "exercise_14_school_tracker_accessibility_case_study.html"
         ]
       },
       {
@@ -1042,8 +1040,36 @@
           "topic_05_common_patterns.html",
           "topic_06_useeffect_cheat_sheet.html"
         ]
+      },
+      {
+        label: "Week 13.1",
+        subject: "React Forms",
+        folder: "week 13/week13_1",
+        files: [
+          "topic_01_controlled_text_inputs.html",
+          "topic_02_select_and_textarea.html",
+          "topic_03_checkboxes_and_radio_buttons.html",
+          "topic_04_multiple_inputs_one_handler.html",
+          "topic_05_form_validation.html",
+          "exercise_01_bio_field.html",
+          "exercise_02_contact_form.html",
+          "exercise_03_skill_picker.html",
+          "challenge_01_multi_step_registration.html",
+          "homework_01_course_feedback_form.html",
+          "portfolio-website-changes.html"
+        ]
       }
     ];
+
+    const getWeekOrder = (label) => {
+      const [, week, session = "0"] = label.match(/^Week (\d+)(?:\.(\d+))?$/);
+      return [Number(week), Number(session)];
+    };
+    weeks.sort((a, b) => {
+      const [weekA, sessionA] = getWeekOrder(a.label);
+      const [weekB, sessionB] = getWeekOrder(b.label);
+      return weekA - weekB || sessionA - sessionB;
+    });
 
     const weekNav = document.querySelector("#week-nav");
     const lessonList = document.querySelector("#lesson-list");
@@ -1056,7 +1082,7 @@
 
     const getTitle = (file) => file
       .replace(/\.(?:html|js|doc)$/i, "")
-      .replace(/^(?:E\d+_|topic_\d+_)/i, "")
+      .replace(/^(?:E\d+_|exercise_\d+_|topic_\d+)/i, "")
       .replace(/[_-]+/g, " ")
       .replace(/&amp;?/gi, "&")
       .replace(/\s+/g, " ")
@@ -1071,7 +1097,7 @@
       .replace(/\bUseeffect\b/gi, "useEffect")
       .replace(/\bLocalstorage\b/gi, "localStorage");
 
-    const isExercise = (file) => /^E\d+_/i.test(file);
+    const isExercise = (file) => /^(?:E\d+_|exercise_\d+)/i.test(file);
 
     function renderWeeks() {
       weekNav.replaceChildren();

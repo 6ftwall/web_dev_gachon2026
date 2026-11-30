@@ -1,0 +1,222 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic 3 | Checkboxes and Radio Buttons</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { max-width: 760px; margin: 0 auto; padding: 2rem 1rem; color: #1f2937; background: #f6f7fb; font: 1rem/1.6 system-ui, sans-serif; }
+    h1 { margin: 0 0 .25rem; }
+    h2 { margin: 1.6rem 0 .5rem; font-size: 1.2rem; }
+    h3 { margin: 1.2rem 0 .4rem; font-size: 1.02rem; }
+    .panel h3:first-child { margin-top: 0; }
+    .lead { color: #4b5563; margin-top: 0; }
+    .panel { margin: 1rem 0; padding: 1rem 1.25rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
+    .panel > :first-child { margin-top: 0; }
+    .panel > :last-child { margin-bottom: 0; }
+    pre { margin: .5rem 0 1rem; padding: 12px 14px; border-radius: 8px; color: #e5e7eb; background: #1f2433; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
+    pre.state { color: #1f2937; background: #f3f4f8; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
+    :not(pre) > code { padding: .1rem .3rem; border-radius: 4px; background: #eef0f6; }
+    .note { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #f59e0b; border-radius: 0 8px 8px 0; background: #fffbeb; }
+    button { margin: 0 .35rem .35rem 0; padding: .42rem .85rem; border: 1px solid #1f9fbf; border-radius: 6px; color: #fff; background: #1f9fbf; font: inherit; cursor: pointer; }
+    button:hover, button:focus-visible { background: #17809a; }
+    button.secondary { color: #1f2937; border-color: #d1d5db; background: #fff; }
+    button.secondary:hover, button.secondary:focus-visible { background: #f3f4f6; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    input, select, textarea { padding: .38rem .55rem; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+    .control { display: block; width: 100%; max-width: 380px; }
+    textarea.control { resize: vertical; }
+    .field { margin: 0 0 .85rem; }
+    .field > label { display: block; margin-bottom: .2rem; font-weight: 600; }
+    .choice { display: inline-flex; align-items: center; gap: .35rem; margin: 0 .9rem .3rem 0; }
+    .choice.block { display: flex; }
+    fieldset { margin: 0 0 .85rem; padding: .6rem .9rem .4rem; border: 1px solid #e2e5ee; border-radius: 8px; }
+    legend { padding: 0 .3rem; font-weight: 600; }
+    .invalid { border-color: #b42318; }
+    .error { margin: .25rem 0 0; color: #b42318; font-size: .88rem; font-weight: 600; }
+    .muted { color: #6b7280; }
+    .ok { color: #15803d; font-weight: 600; }
+    .counter { margin: .25rem 0 0; color: #6b7280; font-size: .85rem; }
+    .counter.low { color: #b42318; }
+    .progress { display: flex; gap: 8px; margin: .6rem 0 1.1rem; }
+    .progress span { flex: 1; height: 10px; border-radius: 6px; background: #d9dfeb; }
+    .progress span.done { background: #1fb5d4; }
+    .summary { margin-top: 1rem; padding: .75rem 1rem; border-radius: 8px; background: #f5f7fb; font-size: .93rem; }
+    .summary p { margin: .2rem 0; }
+    .log-head { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
+    .log-head h2 { margin: 0; font-size: 1rem; }
+    .log { min-height: 3.2rem; max-height: 210px; margin: .4rem 0 1rem; padding: .6rem .8rem; overflow: auto; border-radius: 8px; color: #a7f3d0; background: #0f172a; font: .8rem/1.5 ui-monospace, Consolas, monospace; }
+    .log:empty::before { content: 'Console output appears here'; color: #64748b; }
+    footer { margin-top: 2.5rem; color: #6b7280; font-size: .85rem; }
+  </style>
+  <style>
+    /* Back button: same look as .back-button in style.css */
+    .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
+    .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; background: #fffefe; }
+    body { padding-top: 76px; }
+  </style>
+</head>
+<body>
+  <button class="back-button" type="button" onclick="history.back()">Back</button>
+  <h1>Checkboxes and Radio Buttons</h1>
+  <p class="lead">A single checkbox uses <code>checked</code> and boolean state. A group of checkboxes uses array state. Radio buttons share one <code>name</code> and use string state.</p>
+
+  <div class="panel">
+    <h3>Checkbox: boolean state</h3>
+    <label class="choice"><input type="checkbox" id="terms"> I agree to the Terms and Conditions</label>
+    <p class="muted">agreedToTerms = <code id="terms-state"></code></p>
+
+    <h3>Multiple checkboxes: array state</h3>
+    <div id="skills"></div>
+    <p class="muted">selected = <code id="skills-state"></code></p>
+
+    <h3>Radio buttons: string state</h3>
+    <div id="years"></div>
+    <p class="muted">year = <code id="year-state"></code></p>
+  </div>
+  <h2>React version (from the slides)</h2>
+  <pre><code>// Week 13 â€” Topic 03
+import { useState } from &#x27;react&#x27;;
+
+// â”€â”€â”€ 4a. Checkbox â€” boolean state â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// Use `checked` (not `value`) and read e.target.checked.
+function TermsCheckbox() {
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
+
+  return (
+    &lt;label&gt;
+      &lt;input
+        type=&quot;checkbox&quot;
+        checked={agreedToTerms}
+        onChange={e =&gt; setAgreedToTerms(e.target.checked)}
+      /&gt;
+      I agree to the Terms and Conditions
+    &lt;/label&gt;
+  );
+}
+
+// â”€â”€â”€ 4b. Multiple checkboxes â€” array state â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+function SkillCheckboxes() {
+  const skills = [&#x27;HTML&#x27;, &#x27;CSS&#x27;, &#x27;JavaScript&#x27;, &#x27;React&#x27;];
+  const [selected, setSelected] = useState([]);
+
+  function handleSkill(skill, checked) {
+    if (checked) {
+      setSelected(prev =&gt; [...prev, skill]);
+    } else {
+      setSelected(prev =&gt; prev.filter(s =&gt; s !== skill));
+    }
+  }
+
+  return (
+    &lt;div&gt;
+      {skills.map(skill =&gt; (
+        &lt;label key={skill}&gt;
+          &lt;input
+            type=&quot;checkbox&quot;
+            checked={selected.includes(skill)}
+            onChange={e =&gt; handleSkill(skill, e.target.checked)}
+          /&gt;
+          {skill}
+        &lt;/label&gt;
+      ))}
+      &lt;p&gt;Selected: {selected.join(&#x27;, &#x27;)}&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}
+
+// â”€â”€â”€ 4c. Radio buttons â€” string state â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// The same `name` groups them; checked={year === y} marks the chosen one.
+function YearRadios() {
+  const [year, setYear] = useState(&#x27;1&#x27;);
+
+  return (
+    &lt;div&gt;
+      {[&#x27;1&#x27;, &#x27;2&#x27;, &#x27;3&#x27;, &#x27;4&#x27;].map(y =&gt; (
+        &lt;label key={y}&gt;
+          &lt;input
+            type=&quot;radio&quot;
+            name=&quot;year&quot;
+            value={y}
+            checked={year === y}
+            onChange={e =&gt; setYear(e.target.value)}
+          /&gt;
+          Year {y}
+        &lt;/label&gt;
+      ))}
+    &lt;/div&gt;
+  );
+}
+
+export { TermsCheckbox, SkillCheckboxes, YearRadios };
+
+export default function Demo() {
+  return (
+    &lt;div&gt;
+      &lt;TermsCheckbox /&gt;
+      &lt;SkillCheckboxes /&gt;
+      &lt;YearRadios /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+  <footer>Goh Qi Long Jaren Â· 202699468 Â· Web Programming (K0126_002) Â· Week 13 Â· React Forms</footer>
+  <script>
+    // Escape user text before putting it into HTML
+    const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    // log(): console.log, and also show the line in the on-page console panel
+    const logEl = document.getElementById('log');
+    function log(...args) {
+      console.log(...args);
+      if (!logEl) return;
+      const line = document.createElement('div');
+      line.textContent = args.map((a) => (typeof a === 'string' ? a : JSON.stringify(a))).join(' ');
+      logEl.append(line);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+    const clearLog = document.getElementById('clear-log');
+    if (clearLog) clearLog.addEventListener('click', () => { logEl.textContent = ''; });
+
+    // 4a. Checkbox: boolean state. Read e.target.checked, not value.
+    let agreedToTerms = false;
+    const terms = document.getElementById('terms');
+    function renderTerms() {
+      terms.checked = agreedToTerms;
+      document.getElementById('terms-state').textContent = String(agreedToTerms);
+    }
+    terms.addEventListener('change', (e) => { agreedToTerms = e.target.checked; renderTerms(); });
+    renderTerms();
+
+    // 4b. Multiple checkboxes: array state
+    const skills = ['HTML', 'CSS', 'JavaScript', 'React'];
+    let selected = [];
+    const skillsBox = document.getElementById('skills');
+    skillsBox.innerHTML = skills.map((skill) =>
+      `<label class="choice"><input type="checkbox" value="${skill}"> ${skill}</label>`).join('');
+    function renderSkills() {
+      skillsBox.querySelectorAll('input').forEach((box) => { box.checked = selected.includes(box.value); });
+      document.getElementById('skills-state').textContent = JSON.stringify(selected);
+    }
+    skillsBox.addEventListener('change', (e) => {
+      const skill = e.target.value;
+      // add to a NEW array when checked, filter it out when unchecked
+      selected = e.target.checked ? [...selected, skill] : selected.filter((s) => s !== skill);
+      renderSkills();
+    });
+    renderSkills();
+
+    // 4c. Radio buttons: string state. The same name groups them.
+    let year = '1';
+    const yearsBox = document.getElementById('years');
+    yearsBox.innerHTML = ['1', '2', '3', '4'].map((y) =>
+      `<label class="choice"><input type="radio" name="year" value="${y}"> Year ${y}</label>`).join('');
+    function renderYear() {
+      yearsBox.querySelectorAll('input').forEach((radio) => { radio.checked = year === radio.value; });
+      document.getElementById('year-state').textContent = JSON.stringify(year);
+    }
+    yearsBox.addEventListener('change', (e) => { year = e.target.value; renderYear(); });
+    renderYear();
+  </script>
+</body>
+</html>

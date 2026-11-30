@@ -6,6 +6,10 @@
 	<meta name="description" content="A summary of the React-inspired changes made to Goh Qi Long Jaren's portfolio website.">
 	<title>Portfolio Website Changes | Week 11</title>
 	<link rel="stylesheet" href="../../style.css">
+	<style>
+		.portfolio-link { display: inline-flex; margin-top: 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font: 700 .9rem "Trebuchet MS", sans-serif; text-decoration: none; }
+		.portfolio-link:hover, .portfolio-link:focus-visible { border-color: var(--accent-dark); color: var(--accent-dark); background: rgba(255,255,255,.72); }
+	</style>
 </head>
 <body>
 	<a class="skip-link" href="#main-content">Skip to content</a>
@@ -32,6 +36,7 @@
 		<section class="resource-panel project-panel" aria-labelledby="changes-title">
 			<h2 id="changes-title">What changed</h2>
 			<p>The portfolio remains a static HTML, CSS, and JavaScript site, so these concepts are implemented with framework-free JavaScript rather than adding a React build step.</p>
+			<p><a class="portfolio-link" href="../../index.html">Open Goh Qi Long Jaren's portfolio</a></p>
 			<div class="resource-list">
 				<article class="resource-panel">
 					<h3>1. State and event-driven updates</h3>
@@ -55,7 +60,7 @@
 				</article>
 				<article class="resource-panel">
 					<h3>6. Files changed</h3>
-					<p><code>index.html</code> adds the explorer interface and navigation link. <code>js/main.js</code> adds the state and rendering logic. <code>css/style.css</code> styles the controls and empty state.</p>
+					<p><code>index.html</code> contains the explorer interface and navigation link, with the state and rendering logic implemented in the existing portfolio page.</p>
 				</article>
 			</div>
 		</section>
