@@ -816,7 +816,8 @@
           "topic_03_input_event.html",
           "topic_04_validity_api.html",
           "topic_05_setCustomValidity.html",
-          "topic_06_aria-describedby_and_aria-invalid.html"
+          "topic_06_aria-describedby_and_aria-invalid.html",
+          "homework_registration_form_js_validation.html"
         ]
       },
       {
@@ -1097,7 +1098,7 @@
       .replace(/\bUseeffect\b/gi, "useEffect")
       .replace(/\bLocalstorage\b/gi, "localStorage");
 
-    const isExercise = (file) => /^(?:E\d+_|exercise_\d+)/i.test(file);
+    const isExercise = (file) => /^(?:E\d+_|exercise_\d+|homework_)/i.test(file);
 
     function renderWeeks() {
       weekNav.replaceChildren();
