@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Week 10.1 personal portfolio assignment and Git practice exercises.">
+  <title>Week 10.1 | Portfolio &amp; Git Practice</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    .assignment-card { margin-bottom: 24px; }
+    .assignment-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .assignment-actions a { display: inline-flex; align-items: center; padding: 9px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); font-weight: 700; text-decoration: none; }
+    .assignment-actions a.primary { border-color: var(--accent); color: #fff; background: var(--accent); }
+    .practice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .practice-card { display: flex; flex-direction: column; min-height: 200px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: var(--shadow); }
+    .practice-card .badge { align-self: flex-start; margin-bottom: 8px; padding: 3px 9px; border-radius: 999px; color: var(--accent-dark); background: rgba(0,0,0,.045); font-size: .73rem; font-weight: 800; text-transform: uppercase; }
+    .practice-card h3 { margin: 0 0 7px; }
+    .practice-card p { color: var(--muted); }
+    .practice-card a { margin-top: auto; font-weight: 700; }
+    .section-lead { margin-top: 26px; }
+    @media (max-width: 560px) { .practice-card { min-height: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <button class="back-button" type="button" onclick="history.back()">Back</button>
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="eyebrow">Goh Qi Long Jaren · Web Programming (K0126_002)</p>
+      <h1>Week 10.1<br>Personal Portfolio</h1>
+      <p class="intro">A portfolio assignment and short Git workflow practices, presented alongside the existing portfolio and self-introduction exercises.</p>
+      <nav class="page-nav" aria-label="Course navigation">
+        <a href="../../index.html">Course home</a>
+        <a href="../index.html">Week 10 · Git &amp; GitHub Pages</a>
+        <a href="index.html" aria-current="page">Week 10.1 · Portfolio</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <section class="resource-panel project-panel assignment-card" aria-labelledby="homework-title">
+      <p class="eyebrow">Homework Assignment · 1</p>
+      <h2 id="homework-title">Personal Portfolio Repository &amp; Commit History</h2>
+      <p>This assignment brings your personal introduction, skills, and selected web projects together in a portfolio repository. Use Git history to show the work developing over multiple meaningful updates.</p>
+      <ul>
+        <li>Introduce yourself and summarize your technical interests.</li>
+        <li>Showcase relevant skills and links to course projects.</li>
+        <li>Keep the project history readable with descriptive commits.</li>
+      </ul>
+      <div class="assignment-actions">
+        <a class="primary" href="https://github.com/6ftwall/portfolio" target="_blank" rel="noopener noreferrer">Open personal portfolio repository ↗</a>
+        <a href="https://github.com/6ftwall/portfolio/commits" target="_blank" rel="noopener noreferrer">View repository commits ↗</a>
+        <a href="exercise_01_personal_portfolio.html">Portfolio project page</a>
+      </div>
+    </section>
+
+    <div class="section-lead">
+      <div><h2>Practice Exercises</h2><p>Work through the basic repository workflow, then review the existing Week 10 projects.</p></div>
+    </div>
+    <section class="practice-grid" aria-label="Week 10.1 practice exercises">
+      <article class="practice-card">
+        <span class="badge">Practice 1</span>
+        <h3>Start a repository</h3>
+        <p>Initialize a local Git repository, add a first HTML page, inspect the changes, and create a descriptive initial commit.</p>
+        <a href="practice_01_first_repository.html">Open practice →</a>
+      </article>
+      <article class="practice-card">
+        <span class="badge">Practice 2</span>
+        <h3>Branch and merge</h3>
+        <p>Make a small portfolio improvement on a feature branch, then merge the finished work back into the main branch.</p>
+        <a href="practice_02_branch_merge.html">Open practice →</a>
+      </article>
+      <article class="practice-card">
+        <span class="badge">Practice 3</span>
+        <h3>Connect to GitHub</h3>
+        <p>Set a remote repository, check the branch tracking setup, and publish committed changes to GitHub.</p>
+        <a href="practice_03_push_to_github.html">Open practice →</a>
+      </article>
+      <article class="practice-card">
+        <span class="badge">Exercise</span>
+        <h3>Personal Portfolio</h3>
+        <p>Open the portfolio project page and follow its repository link to the GitHub project.</p>
+        <a href="exercise_01_personal_portfolio.html">Open project →</a>
+      </article>
+      <article class="practice-card">
+        <span class="badge">Exercise</span>
+        <h3>Week 9 Self-introduction</h3>
+        <p>Review the course self-introduction page and its path back to your weekly work.</p>
+        <a href="exercise_02_week9_self_introduction.html">Open project →</a>
+      </article>
+    </section>
+  </main>
+  <footer>Goh Qi Long Jaren · Web Programming (K0126_002) · Gachon University · 2026</footer>
+</body>
+</html>

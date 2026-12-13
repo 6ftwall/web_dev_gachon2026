@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homework | Node.js HTTP Server</title>
+  <style>
+    :root { --ink:#172033; --muted:#65718a; --line:#e2e8f0; --teal:#0f766e; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:36px 20px; color:var(--ink); background:radial-gradient(circle at 12% 0,#ccfbf1,transparent 34rem),#f3f6fb; font:16px/1.5 system-ui,sans-serif; }
+    main { width:min(900px,100%); margin:auto; }
+    .eyebrow { color:var(--teal); font-weight:850; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:8px 0; }
+    .intro { color:var(--muted); }
+    .card { padding:28px; border:1px solid var(--line); border-radius:20px; background:#fff; }
+    .status-line { display:flex; align-items:center; gap:12px; font-size:1.45rem; font-weight:800; }
+    .dot { width:13px; height:13px; border-radius:50%; background:#94a3b8; }
+    .dot.online { background:#10b981; box-shadow:0 0 0 5px #d1fae5; }
+    .dot.offline { background:#ef4444; box-shadow:0 0 0 5px #fee2e2; }
+    .detail { min-height:24px; color:var(--muted); }
+    .button { padding:10px 16px; border:0; border-radius:9px; color:#fff; background:var(--teal); font:700 inherit; cursor:pointer; }
+    .endpoints { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px; }
+    .endpoint { padding:14px; border:1px solid var(--line); border-radius:12px; background:#f8fafc; }
+    .endpoint code { display:block; color:var(--teal); font-weight:800; }
+    .endpoint p { margin:6px 0 0; color:var(--muted); font-size:.88rem; }
+    .note { margin-top:16px; padding:14px; border-radius:12px; background:#eaf5f3; color:#315a59; }
+    .links { display:flex; justify-content:space-between; margin-bottom:22px; }
+    .links a { color:#115e59; font-weight:750; text-decoration:none; }
+    @media (max-width:620px) { .endpoints { grid-template-columns:1fr; } .links { flex-direction:column; gap:8px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="links"><a href="server-code.html">View server.js source →</a><a href="challenge_grade_calculator.html">Open grade challenge →</a></div>
+    <p class="eyebrow">Week 14.2 · Homework</p>
+    <h1>Node.js HTTP Server</h1>
+    <p class="intro">A small server built with Node's core <code>http</code> module serves this dashboard and a JSON status endpoint.</p>
+    <section class="card">
+      <p class="status-line"><span class="dot" id="dot"></span><span id="text">Not checked yet</span></p>
+      <p class="detail" id="detail" role="status">Start <code>server.js</code>, then check the server.</p>
+      <button class="button" id="check">Check server status</button>
+      <div class="endpoints">
+        <article class="endpoint"><code>GET /</code><p>Returns the HTML dashboard.</p></article>
+        <article class="endpoint"><code>GET /api/status</code><p>Returns server uptime as JSON.</p></article>
+      </div>
+    </section>
+    <p class="note">Run <code>node server.js</code> in this folder, then open <code>http://127.0.0.1:3000</code>.</p>
+  </main>
+  <script>
+    document.getElementById("check").addEventListener("click",async()=>{
+      const text=document.getElementById("text"),detail=document.getElementById("detail"),dot=document.getElementById("dot");
+      text.textContent="Checking…";dot.className="dot";detail.textContent="Requesting GET /api/status…";
+      try{
+        const response=await fetch("/api/status",{cache:"no-store"});
+        const data=await response.json();
+        if(!response.ok)throw new Error(data.error||`Request failed (${response.status})`);
+        text.textContent="Server is online";dot.className="dot online";detail.textContent=`${data.message} Uptime: ${data.uptimeSeconds} seconds.`;
+      }catch(error){text.textContent="Server is offline";dot.className="dot offline";detail.textContent=`Could not reach the server. Start it with node server.js. ${error.message}`}
+    });
+  </script>
+</body>
+</html>

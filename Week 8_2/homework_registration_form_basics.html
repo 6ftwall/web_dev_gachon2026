@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homework | Student Registration Basics</title>
+  <link rel="stylesheet" href="homework.css">
+</head>
+<body>
+  <main>
+    <h1>Student Registration Form</h1>
+    <form action="/register" method="post" novalidate>
+      <fieldset>
+        <legend>Student information</legend>
+        <label for="student-name">Full name</label>
+        <input type="text" id="student-name" name="student_name" required minlength="2" maxlength="50" placeholder="Enter full name">
+        <label for="student-id">Student ID</label>
+        <input type="text" id="student-id" name="student_id" required pattern="\d{9}" title="Enter a 9-digit number" placeholder="123456789">
+        <label for="gachon-email">Gachon email</label>
+        <input type="email" id="gachon-email" name="gachon_email" required placeholder="name@gachon.ac.kr">
+      </fieldset>
+      <button type="submit">Submit registration</button>
+    </form>
+  </main>
+</body>
+</html>

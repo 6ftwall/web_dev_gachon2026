@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice 3 | CSS Validation</title>
+  <style>
+    body { max-width: 450px; margin: 40px auto; padding: 20px; font-family: Arial, sans-serif; }
+    label { display: block; margin-top: 18px; }
+    input { width: 100%; box-sizing: border-box; margin-top: 6px; padding: 10px; border: 2px solid #bdbdbd; border-radius: 5px; }
+    input:focus { border-color: #2563eb; outline: 3px solid #93c5fd; }
+    input:invalid:not(:placeholder-shown) { border-color: #dc2626; background: #fef2f2; }
+    input:valid:not(:placeholder-shown) { border-color: #16a34a; background: #f0fdf4; }
+    button { margin-top: 20px; padding: 10px 16px; }
+  </style>
+</head>
+<body>
+  <h1>Validation Practice</h1>
+  <p>Enter different values to see border colors change.</p>
+  <form action="#" method="get">
+    <label for="email">Email address</label>
+    <input type="email" id="email" placeholder="Enter a valid email" required>
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="At least 8 characters" minlength="8" required>
+    <label for="student-id">Student ID</label>
+    <input type="text" id="student-id" placeholder="9-digit student ID" pattern="\d{9}" title="Enter exactly 9 digits" required>
+    <button type="submit">Check fields</button>
+    <button type="reset">Reset</button>
+  </form>
+  <h2>Color guide</h2>
+  <ul>
+    <li>Green: valid value</li>
+    <li>Red: invalid value after typing</li>
+    <li>Blue: field with focus</li>
+  </ul>
+</body>
+</html>

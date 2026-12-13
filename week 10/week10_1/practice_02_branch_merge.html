@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice 2 | Branch and Merge</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    .steps { display: grid; gap: 12px; padding-left: 22px; }
+    pre { overflow-x: auto; padding: 16px; border-radius: 10px; color: #e7edf5; background: #1d2735; font: .9rem/1.6 ui-monospace, Consolas, monospace; }
+    .note { padding: 12px 15px; border-left: 4px solid var(--accent); background: var(--panel); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <button class="back-button" type="button" onclick="history.back()">Back</button>
+  <header class="site-header"><div class="header-inner">
+    <p class="eyebrow">Week 10.1 · Practice 2</p>
+    <h1>Branch and Merge</h1>
+    <p class="intro">Build one isolated improvement before integrating it into the main project branch.</p>
+  </div></header>
+  <main id="main-content" tabindex="-1">
+    <section class="resource-panel">
+      <h2>Workflow</h2>
+      <ol class="steps">
+        <li>Start from the current main branch and create a feature branch.</li>
+        <li>Make a small, focused improvement, then stage and commit it.</li>
+        <li>Return to main and merge the feature branch.</li>
+      </ol>
+      <pre><code>git switch main
+git switch -c feature/add-project-section
+git status
+git add index.html
+git commit -m "Add featured projects section"
+git switch main
+git merge feature/add-project-section
+git log --oneline --graph</code></pre>
+      <p class="note"><strong>Check your work:</strong> verify the new commit appears in the main branch history and the feature is present in the page.</p>
+    </section>
+    <p><a href="index.html">Back to Week 10.1 overview</a></p>
+  </main>
+  <footer>Goh Qi Long Jaren · Web Programming · 2026</footer>
+</body>
+</html>

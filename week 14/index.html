@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Week 14 | Fetch API and Node.js</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .lab-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .lab-card { display: flex; flex-direction: column; padding: 22px; border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 8px; background: var(--panel); box-shadow: var(--shadow); }
+    .lab-card h3 { margin-bottom: 6px; }
+    .lab-card p { color: var(--muted); }
+    .lab-card .file-link { margin-top: auto; padding-top: 8px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <button class="back-button" type="button" onclick="history.back()">Back</button>
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="eyebrow">Goh Qi Long Jaren · Web Programming (K0126_002)</p>
+      <h1>Week 14<br>Data Fetching &amp; Node.js</h1>
+      <p class="intro">Session 14.1 explores React effects and API requests. Session 14.2 introduces Node.js file operations and a small HTTP server.</p>
+      <nav class="page-nav" aria-label="Course navigation">
+        <a href="../index.html">Course home</a>
+        <a href="../week 13/index.html">Week 13 · React Forms</a>
+        <a href="index.html" aria-current="page">Week 14 · Fetch &amp; Node.js</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <div class="section-lead"><div><h2>Week 14 sessions</h2><p>Choose a session to open its standalone exercises.</p></div></div>
+    <section class="week-list session-list" id="session-list"></section>
+  </main>
+  <footer>Goh Qi Long Jaren · Web Programming (K0126_002) · Gachon University · 2026</footer>
+  <script>
+    const sessions = [
+      {
+        name: "Session 1 · React API Fetching",
+        files: [
+          ["exercise-async-effect", "Exercise 1 · Async effects", "Why an effect callback must stay synchronous and where async work belongs.", "week14_1/exercise_01_async_effect.html"],
+          ["exercise-fetch-post", "Exercise 2 · Fetch on mount", "Load one API record with useEffect and handle the response.", "week14_1/exercise_02_fetch_post.html"],
+          ["exercise-json-json", "Exercise 3 · JSON parsing", "Compare raw JSON text with the parsed response.json() result.", "week14_1/exercise_03_json_parse.html"],
+          ["exercise-http-check", "Exercise 4 · Status and headers", "Check HTTP status codes and content types before rendering data.", "week14_1/exercise_04_status_headers.html"],
+          ["challenge-three-state", "Challenge · Three-state fetch", "Separate loading, success and error UI states with cleanup.", "week14_1/challenge_three_state_fetch.html"],
+          ["homework-api-profile", "Homework · API project profile", "Build a project directory powered by live GitHub repository data.", "week14_1/homework_api_profile.html"],
+          ["sprint-quiz", "Sprint quiz", "Review the key React data-fetching concepts.", "week14_1/sprint_quiz.html"]
+        ]
+      },
+      {
+        name: "Session 2 · Node.js Fundamentals",
+        files: [
+          ["exercise-sync-async", "Exercise 1 · Sync and async files", "Compare blocking and non-blocking file reads.", "week14_2/exercise_01_sync_async_files.html"],
+          ["exercise-module-exports", "Exercise 2 · Module exports", "Compare module.exports and named exports.", "week14_2/exercise_02_module_exports.html"],
+          ["exercise-list-files", "Exercise 3 · Directory listing", "Read file names and sizes with Node's fs module.", "week14_2/exercise_03_list_files.html"],
+          ["exercise-gitignore", "Exercise 4 · Git ignore", "Keep generated dependencies outside source control.", "week14_2/exercise_04_gitignore.html"],
+          ["challenge-grade-calculator", "Challenge · Grade calculator", "Calculate averages from a JSON list of student scores.", "week14_2/challenge_grade_calculator.html"],
+          ["homework-node-server", "Homework · HTTP server", "Serve an HTML dashboard and a JSON status endpoint.", "week14_2/homework_node_server.html"],
+          ["server-source", "Server source", "Review the core http server implementation.", "week14_2/server-code.html"]
+        ]
+      }
+    ];
+    document.getElementById("session-list").innerHTML = sessions.map((session, index) => `
+      <details id="session-${index + 1}" class="week session-details" open>
+        <summary><span class="week-number">${index + 1}</span><span class="week-title"><h3>${session.name}</h3><p>${session.files.length} files</p></span></summary>
+        <div class="sessions"><div class="lab-grid">${session.files.map((file) => `
+          <article class="lab-card" id="${file[0]}">
+            <h3>${file[1]}</h3><p>${file[2]}</p>
+            <p class="file-link"><a href="${encodeURI(file[3])}">Open HTML file</a></p>
+          </article>`).join("")}</div></div>
+      </details>`).join("");
+  </script>
+</body>
+</html>

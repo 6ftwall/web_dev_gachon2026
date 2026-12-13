@@ -1,395 +1,480 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Homework | Course Feedback Form</title>
+  <title>Homework | Student Profile Editor</title>
   <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --line: #dce3ef;
+      --paper: #ffffff;
+      --canvas: #f3f6fb;
+      --accent: #e06b3b;
+      --accent-dark: #b94d24;
+      --navy: #101a31;
+      --teal: #167b72;
+      --danger: #b42318;
+    }
     * { box-sizing: border-box; }
-    body { max-width: 760px; margin: 0 auto; padding: 2rem 1rem; color: #1f2937; background: #f6f7fb; font: 1rem/1.6 system-ui, sans-serif; }
-    h1 { margin: 0 0 .25rem; }
-    h2 { margin: 1.6rem 0 .5rem; font-size: 1.2rem; }
-    h3 { margin: 1.2rem 0 .4rem; font-size: 1.02rem; }
-    .panel h3:first-child { margin-top: 0; }
-    .lead { color: #4b5563; margin-top: 0; }
-    .panel { margin: 1rem 0; padding: 1rem 1.25rem; border: 1px solid #e2e5ee; border-radius: 10px; background: #fff; }
-    .panel > :first-child { margin-top: 0; }
-    .panel > :last-child { margin-bottom: 0; }
-    pre { margin: .5rem 0 1rem; padding: 12px 14px; border-radius: 8px; color: #e5e7eb; background: #1f2433; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
-    pre.state { color: #1f2937; background: #f3f4f8; }
-    code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; }
-    :not(pre) > code { padding: .1rem .3rem; border-radius: 4px; background: #eef0f6; }
-    .note { margin: 1rem 0; padding: 10px 14px; border-left: 4px solid #f59e0b; border-radius: 0 8px 8px 0; background: #fffbeb; }
-    button { margin: 0 .35rem .35rem 0; padding: .42rem .85rem; border: 1px solid #1f9fbf; border-radius: 6px; color: #fff; background: #1f9fbf; font: inherit; cursor: pointer; }
-    button:hover, button:focus-visible { background: #17809a; }
-    button.secondary { color: #1f2937; border-color: #d1d5db; background: #fff; }
-    button.secondary:hover, button.secondary:focus-visible { background: #f3f4f6; }
-    button:disabled { cursor: not-allowed; opacity: .55; }
-    input, select, textarea { padding: .38rem .55rem; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
-    .control { display: block; width: 100%; max-width: 380px; }
-    textarea.control { resize: vertical; }
-    .field { margin: 0 0 .85rem; }
-    .field > label { display: block; margin-bottom: .2rem; font-weight: 600; }
-    .choice { display: inline-flex; align-items: center; gap: .35rem; margin: 0 .9rem .3rem 0; }
-    .choice.block { display: flex; }
-    fieldset { margin: 0 0 .85rem; padding: .6rem .9rem .4rem; border: 1px solid #e2e5ee; border-radius: 8px; }
-    legend { padding: 0 .3rem; font-weight: 600; }
-    .invalid { border-color: #b42318; }
-    .error { margin: .25rem 0 0; color: #b42318; font-size: .88rem; font-weight: 600; }
-    .muted { color: #6b7280; }
-    .ok { color: #15803d; font-weight: 600; }
-    .counter { margin: .25rem 0 0; color: #6b7280; font-size: .85rem; }
-    .counter.low { color: #b42318; }
-    .progress { display: flex; gap: 8px; margin: .6rem 0 1.1rem; }
-    .progress span { flex: 1; height: 10px; border-radius: 6px; background: #d9dfeb; }
-    .progress span.done { background: #1fb5d4; }
-    .summary { margin-top: 1rem; padding: .75rem 1rem; border-radius: 8px; background: #f5f7fb; font-size: .93rem; }
-    .summary p { margin: .2rem 0; }
-    .log-head { display: flex; align-items: center; justify-content: space-between; margin-top: 1rem; }
-    .log-head h2 { margin: 0; font-size: 1rem; }
-    .log { min-height: 3.2rem; max-height: 210px; margin: .4rem 0 1rem; padding: .6rem .8rem; overflow: auto; border-radius: 8px; color: #a7f3d0; background: #0f172a; font: .8rem/1.5 ui-monospace, Consolas, monospace; }
-    .log:empty::before { content: 'Console output appears here'; color: #64748b; }
-    footer { margin-top: 2.5rem; color: #6b7280; font-size: .85rem; }
-  </style>
-  <style>
-    /* Back button: same look as .back-button in style.css */
-    .back-button { position: fixed; top: 20px; left: 20px; z-index: 10; display: inline-flex; width: 96px; height: 40px; margin: 0; align-items: center; justify-content: center; padding: 0; border: 1px solid #d8eaf3; border-radius: 999px; color: #3f4661; background: #fffefe; cursor: pointer; font: 700 .86rem/1 "Trebuchet MS", sans-serif; text-align: center; appearance: none; }
-    .back-button:hover, .back-button:focus-visible { border-color: #b46682; color: #b46682; background: #fffefe; }
-    body { padding-top: 76px; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 34px 20px 48px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(77, 134, 201, .14), transparent 28rem),
+        var(--canvas);
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .back-button {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 10;
+      width: 96px;
+      height: 40px;
+      border: 1px solid #d8eaf3;
+      border-radius: 999px;
+      color: #3f4661;
+      background: #fff;
+      font: 700 .86rem "Trebuchet MS", sans-serif;
+      cursor: pointer;
+    }
+    main { width: min(1120px, 100%); margin: auto; }
+    header { margin: 16px 0 24px; text-align: center; }
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--accent);
+      font-size: .74rem;
+      font-weight: 850;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; }
+    header p:last-child { margin: 8px 0 0; color: var(--muted); }
+    .requirements {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0 0 20px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .78);
+      font-size: .82rem;
+      color: var(--muted);
+    }
+    .requirements span::before { content: "✓ "; color: #16825d; font-weight: 900; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(300px, .85fr);
+      gap: 22px;
+      align-items: start;
+    }
+    .form-card, .preview-panel {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(23, 32, 51, .07);
+    }
+    .form-card { padding: 26px; background: var(--paper); }
+    .form-card h2 { margin: 0 0 4px; font-size: 1.28rem; }
+    .form-card .subtitle { margin: 0 0 20px; color: var(--muted); font-size: .9rem; }
+    .field { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 6px; color: #344054; font-size: .88rem; font-weight: 750; }
+    input[type="text"], input[type="file"], select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      color: var(--ink);
+      background: #fff;
+      font: inherit;
+    }
+    textarea { resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(224, 107, 59, .14);
+    }
+    .invalid { border-color: var(--danger) !important; background: #fff6f5 !important; }
+    .error { min-height: 1.2em; margin: 3px 0 0; color: var(--danger); font-size: .82rem; font-weight: 700; }
+    .year-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .year-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin: 0;
+      padding: 7px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: .86rem;
+    }
+    .year-pill.selected { border-color: var(--accent); color: var(--accent-dark); background: #fff7ed; }
+    .year-pill input { accent-color: var(--accent); }
+    .label-row { display: flex; align-items: baseline; justify-content: space-between; }
+    .counter { color: var(--muted); font-size: .82rem; font-weight: 800; }
+    .counter.near { color: var(--danger); }
+    .tag-input-row { display: flex; gap: 8px; }
+    .tag-input-row input { flex: 1; }
+    .tag-input-row button {
+      width: 44px;
+      border: 0;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--navy);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      color: #075d56;
+      background: #e1f4ef;
+      font-size: .82rem;
+      font-weight: 800;
+    }
+    .tag button { border: 0; color: #075d56; background: transparent; cursor: pointer; }
+    .save-button {
+      width: 100%;
+      min-height: 46px;
+      border: 0;
+      border-radius: 9px;
+      color: #fff;
+      background: var(--accent);
+      font: 800 inherit;
+      cursor: pointer;
+    }
+    .save-button:hover { background: var(--accent-dark); }
+    .preview-panel {
+      position: sticky;
+      top: 24px;
+      padding: 22px;
+      color: #fff;
+      background: var(--navy);
+    }
+    .preview-panel h3 {
+      margin: 0 0 14px;
+      color: #aab7d0;
+      font-size: .76rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .profile-card {
+      min-height: 280px;
+      padding: 22px;
+      border-radius: 14px;
+      color: var(--ink);
+      background: #fff;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, .16);
+    }
+    .profile-top { display: flex; align-items: center; gap: 14px; }
+    .avatar {
+      width: 66px;
+      height: 66px;
+      flex: 0 0 66px;
+      overflow: hidden;
+      border-radius: 50%;
+      background: #3d72a8;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      font-weight: 900;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-name { margin: 0; font-size: 1.22rem; }
+    .profile-meta, .profile-major { margin: 2px 0 0; color: var(--muted); font-size: .86rem; }
+    .profile-major { color: var(--teal); font-weight: 800; }
+    .profile-bio { margin: 18px 0 12px; padding-top: 12px; border-top: 1px solid #edf0f5; }
+    .profile-bio small { display: block; color: var(--muted); font-weight: 800; }
+    .profile-bio p { margin: 5px 0 0; color: #475467; font-size: .88rem; }
+    .preview-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .preview-tags span { color: #0d6e64; font-size: .82rem; font-weight: 800; }
+    .status { display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; color: #075d56; background: #e1f4ef; font-weight: 800; }
+    .status.show { display: block; }
+    footer { margin-top: 28px; text-align: center; color: var(--muted); font-size: .82rem; }
+    @media (max-width: 860px) {
+      .requirements { grid-template-columns: 1fr 1fr; }
+      .layout { grid-template-columns: 1fr; }
+      .preview-panel { position: static; }
+    }
+    @media (max-width: 520px) {
+      body { padding-inline: 12px; }
+      .requirements { grid-template-columns: 1fr; }
+      .year-row { grid-template-columns: 1fr 1fr; }
+      .back-button { top: 10px; left: 10px; }
+    }
   </style>
 </head>
 <body>
   <button class="back-button" type="button" onclick="history.back()">Back</button>
-  <h1>Course Feedback Form</h1>
-  <p class="lead">Practice challenge: student name, 8-digit student ID and a star rating are required; topics are optional; comments allow 300 characters with a live count. Bonus: Submit stays disabled while any required field is empty.</p>
+  <main>
+    <header>
+      <p class="eyebrow">Coursework · Week 13.1 Homework</p>
+      <h1>Student Profile Editor</h1>
+      <p>Build and validate a profile, then watch the preview update as the fields change.</p>
+    </header>
 
-  <div class="panel">
-    <form id="feedback" novalidate>
-      <div class="field">
-        <label for="f-name">Student Name *</label>
-        <input class="control" id="f-name" type="text" name="name">
-        <p class="error" id="name-error" hidden></p>
-      </div>
-      <div class="field">
-        <label for="f-id">Student ID (8 digits) *</label>
-        <input class="control" id="f-id" type="number" name="studentId">
-        <p class="error" id="studentId-error" hidden></p>
-      </div>
-      <fieldset id="ratings">
-        <legend>Rating *</legend>
-        <p class="error" id="rating-error" hidden></p>
-      </fieldset>
-      <fieldset id="topics">
-        <legend>Topics Covered Well (optional)</legend>
-      </fieldset>
-      <div class="field">
-        <label for="f-comments">Comments</label>
-        <textarea class="control" id="f-comments" name="comments" rows="4"></textarea>
-        <p class="counter" id="comment-count" aria-live="polite"></p>
-      </div>
-      <button type="submit" id="submit">Submit Feedback</button>
-    </form>
-    <div id="thanks" hidden>
-      <h3 id="thanks-title"></h3>
-      <p>Your feedback has been received.</p>
-      <button type="button" id="again">Submit another response</button>
+    <div class="requirements" aria-label="Assignment requirements">
+      <span>Name and 10-digit ID</span>
+      <span>Major and academic year</span>
+      <span>Photo, bio and live count</span>
+      <span>Interactive skill tags</span>
     </div>
-  </div>
-  <div class="log-head"><h2>Console</h2><button type="button" class="secondary" id="clear-log">Clear</button></div>
-  <div class="log" id="log" aria-live="polite"></div>
-  <h2>React version (from the slides)</h2>
-  <pre><code>// Week 13 â€” Homework: Practice Challenge â€” Course Feedback Form
-// Fields: name (required), 8-digit student ID (required), star rating (required),
-// topics (optional checkboxes), comments (max 300 chars, live count).
-// Bonus: submit is disabled while any required field is empty.
-import { useState } from &#x27;react&#x27;;
 
-const RATINGS = [
-  { value: &#x27;5&#x27;, label: &#x27;â­â­â­â­â­&#x27; },
-  { value: &#x27;4&#x27;, label: &#x27;â­â­â­â­&#x27; },
-  { value: &#x27;3&#x27;, label: &#x27;â­â­â­&#x27; },
-];
-const TOPICS = [&#x27;HTML&#x27;, &#x27;CSS&#x27;, &#x27;JavaScript&#x27;, &#x27;Git&#x27;, &#x27;React&#x27;];
-const MAX_COMMENT = 300;
+    <div class="layout">
+      <section class="form-card" aria-labelledby="editor-title">
+        <h2 id="editor-title">Edit your details</h2>
+        <p class="subtitle">Required fields are marked with an asterisk.</p>
+        <form id="profile-form" novalidate>
+          <div class="field">
+            <label for="name">Full name *</label>
+            <input id="name" name="name" type="text" autocomplete="name" value="Lee Seo-jun">
+            <p class="error" id="name-error"></p>
+          </div>
 
-const INITIAL_FORM = {
-  name: &#x27;&#x27;,
-  studentId: &#x27;&#x27;,
-  rating: &#x27;&#x27;,
-  topics: [],
-  comments: &#x27;&#x27;,
-};
+          <div class="field">
+            <label for="student-id">Student ID (10 digits) *</label>
+            <input id="student-id" name="studentId" type="text" inputmode="numeric" maxlength="10" value="2025123408">
+            <p class="error" id="studentId-error"></p>
+          </div>
 
-function CourseFeedbackForm() {
-  const [form, setForm] = useState(INITIAL_FORM);
-  const [errors, setErrors] = useState({});
-  const [submittedName, setSubmittedName] = useState(&#x27;&#x27;);
+          <div class="field">
+            <label for="major">Major *</label>
+            <select id="major" name="major">
+              <option value="">— Choose a major —</option>
+              <option>Digital Media &amp; Design</option>
+              <option>Artificial Intelligence</option>
+              <option selected>Software Engineering</option>
+              <option>Information Security</option>
+              <option>Business Informatics</option>
+              <option>Data Analytics</option>
+            </select>
+            <p class="error" id="major-error"></p>
+          </div>
 
-  // One handler for text, number, radio and textarea inputs
-  function handleChange(e) {
-    const { name, value } = e.target;
-    const newValue = name === &#x27;comments&#x27; ? value.slice(0, MAX_COMMENT) : value;
-    setForm(prev =&gt; ({ ...prev, [name]: newValue }));
-    if (errors[name]) setErrors(prev =&gt; ({ ...prev, [name]: &#x27;&#x27; }));
-  }
+          <fieldset class="field" style="border:0;padding:0">
+            <legend style="margin-bottom:6px;color:#344054;font-size:.88rem;font-weight:750">Academic year *</legend>
+            <div class="year-row" id="year-options"></div>
+            <p class="error" id="year-error"></p>
+          </fieldset>
 
-  // Checkboxes: add or remove the topic from the array
-  function handleTopic(topic, checked) {
-    setForm(prev =&gt; ({
-      ...prev,
-      topics: checked
-        ? [...prev.topics, topic]
-        : prev.topics.filter(t =&gt; t !== topic),
-    }));
-  }
+          <div class="field">
+            <label for="photo">Profile photo</label>
+            <input id="photo" name="photo" type="file" accept="image/*">
+          </div>
 
-  function validate() {
-    const errs = {};
-    if (!form.name.trim()) {
-      errs.name = &#x27;Student name is required&#x27;;
-    }
-    if (!form.studentId) {
-      errs.studentId = &#x27;Student ID is required&#x27;;
-    } else if (!/^\d{8}$/.test(form.studentId)) {
-      errs.studentId = &#x27;Student ID must be exactly 8 digits&#x27;;
-    }
-    if (!form.rating) {
-      errs.rating = &#x27;Please choose a rating&#x27;;
-    }
-    return errs;
-  }
+          <div class="field">
+            <div class="label-row">
+              <label for="bio">Short introduction *</label>
+              <span class="counter" id="bio-counter">0 / 200</span>
+            </div>
+            <textarea id="bio" name="bio" rows="4" maxlength="200">I like creating accessible interfaces and turning class projects into useful tools.</textarea>
+            <p class="error" id="bio-error"></p>
+          </div>
 
-  function handleSubmit(e) {
-    e.preventDefault(); // stop the page reloading
-    const errs = validate();
-    if (Object.keys(errs).length &gt; 0) {
-      setErrors(errs);
-      return;
-    }
-    console.log(&#x27;Feedback submitted:&#x27;, form);
-    setSubmittedName(form.name.trim());
-    setForm(INITIAL_FORM);
-    setErrors({});
-  }
+          <div class="field">
+            <label for="skill-input">Skills (type a skill and press Enter)</label>
+            <div class="tag-input-row">
+              <input id="skill-input" type="text" placeholder="Example: Figma">
+              <button id="add-skill" type="button" aria-label="Add skill">+</button>
+            </div>
+            <div class="tags" id="tags"></div>
+          </div>
 
-  // Bonus: disable submit while any required field is empty
-  const requiredEmpty =
-    !form.name.trim() || !form.studentId || !form.rating;
+          <button class="save-button" type="submit">Save and update profile</button>
+          <p class="status" id="save-status" role="status">Profile details saved successfully.</p>
+        </form>
+      </section>
 
-  if (submittedName) {
-    return (
-      &lt;div&gt;
-        &lt;h2&gt;Thank you, {submittedName}!&lt;/h2&gt;
-        &lt;p&gt;Your feedback has been received.&lt;/p&gt;
-        &lt;button onClick={() =&gt; setSubmittedName(&#x27;&#x27;)}&gt;Submit another response&lt;/button&gt;
-      &lt;/div&gt;
-    );
-  }
+      <aside class="preview-panel" aria-labelledby="preview-title">
+        <h3 id="preview-title">Profile preview</h3>
+        <article class="profile-card">
+          <div class="profile-top">
+            <div class="avatar" id="avatar"></div>
+            <div>
+              <h4 class="profile-name" id="preview-name"></h4>
+              <p class="profile-meta" id="preview-meta"></p>
+              <p class="profile-major" id="preview-major"></p>
+            </div>
+          </div>
+          <div class="profile-bio">
+            <small id="preview-bio-count"></small>
+            <p id="preview-bio"></p>
+          </div>
+          <div class="preview-tags" id="preview-tags"></div>
+        </article>
+      </aside>
+    </div>
+  </main>
+  <footer>Goh Qi Long Jaren · Week 13.1 React Forms · 2026</footer>
 
-  const errorStyle = { color: &#x27;red&#x27;, fontSize: 13, margin: &#x27;4px 0&#x27; };
-  const remaining = MAX_COMMENT - form.comments.length;
-
-  return (
-    &lt;form onSubmit={handleSubmit} noValidate style={{ maxWidth: 420 }}&gt;
-      &lt;h2&gt;Course Feedback&lt;/h2&gt;
-
-      {/* 1. Student Name */}
-      &lt;div&gt;
-        &lt;label&gt;
-          Student Name *&lt;br /&gt;
-          &lt;input
-            type=&quot;text&quot;
-            name=&quot;name&quot;
-            value={form.name}
-            onChange={handleChange}
-            style={{ borderColor: errors.name ? &#x27;red&#x27; : &#x27;&#x27; }}
-          /&gt;
-        &lt;/label&gt;
-        {errors.name &amp;&amp; &lt;p style={errorStyle}&gt;{errors.name}&lt;/p&gt;}
-      &lt;/div&gt;
-
-      {/* 2. Student ID */}
-      &lt;div&gt;
-        &lt;label&gt;
-          Student ID (8 digits) *&lt;br /&gt;
-          &lt;input
-            type=&quot;number&quot;
-            name=&quot;studentId&quot;
-            value={form.studentId}
-            onChange={handleChange}
-            style={{ borderColor: errors.studentId ? &#x27;red&#x27; : &#x27;&#x27; }}
-          /&gt;
-        &lt;/label&gt;
-        {errors.studentId &amp;&amp; &lt;p style={errorStyle}&gt;{errors.studentId}&lt;/p&gt;}
-      &lt;/div&gt;
-
-      {/* 3. Rating */}
-      &lt;fieldset&gt;
-        &lt;legend&gt;Rating *&lt;/legend&gt;
-        {RATINGS.map(r =&gt; (
-          &lt;label key={r.value} style={{ display: &#x27;block&#x27; }}&gt;
-            &lt;input
-              type=&quot;radio&quot;
-              name=&quot;rating&quot;
-              value={r.value}
-              checked={form.rating === r.value}
-              onChange={handleChange}
-            /&gt;
-            {r.label}
-          &lt;/label&gt;
-        ))}
-        {errors.rating &amp;&amp; &lt;p style={errorStyle}&gt;{errors.rating}&lt;/p&gt;}
-      &lt;/fieldset&gt;
-
-      {/* 4. Topics Covered Well */}
-      &lt;fieldset&gt;
-        &lt;legend&gt;Topics Covered Well (optional)&lt;/legend&gt;
-        {TOPICS.map(topic =&gt; (
-          &lt;label key={topic} style={{ marginRight: 12 }}&gt;
-            &lt;input
-              type=&quot;checkbox&quot;
-              checked={form.topics.includes(topic)}
-              onChange={e =&gt; handleTopic(topic, e.target.checked)}
-            /&gt;
-            {topic}
-          &lt;/label&gt;
-        ))}
-      &lt;/fieldset&gt;
-
-      {/* 5. Comments */}
-      &lt;div&gt;
-        &lt;label&gt;
-          Comments&lt;br /&gt;
-          &lt;textarea
-            name=&quot;comments&quot;
-            value={form.comments}
-            onChange={handleChange}
-            rows={4}
-            cols={40}
-          /&gt;
-        &lt;/label&gt;
-        &lt;p style={{ color: remaining &lt; 30 ? &#x27;red&#x27; : &#x27;gray&#x27;, fontSize: 13, margin: &#x27;4px 0&#x27; }}&gt;
-          {form.comments.length} / {MAX_COMMENT}
-        &lt;/p&gt;
-      &lt;/div&gt;
-
-      {/* 6. Submit */}
-      &lt;button type=&quot;submit&quot; disabled={requiredEmpty}&gt;
-        Submit Feedback
-      &lt;/button&gt;
-    &lt;/form&gt;
-  );
-}
-
-export default CourseFeedbackForm;</code></pre>
-  <footer>Goh Qi Long Jaren Â· 202699468 Â· Web Programming (K0126_002) Â· Week 13 Â· React Forms</footer>
   <script>
-    // Escape user text before putting it into HTML
-    const esc = (value) => String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    // log(): console.log, and also show the line in the on-page console panel
-    const logEl = document.getElementById('log');
-    function log(...args) {
-      console.log(...args);
-      if (!logEl) return;
-      const line = document.createElement('div');
-      line.textContent = args.map((a) => (typeof a === 'string' ? a : JSON.stringify(a))).join(' ');
-      logEl.append(line);
-      logEl.scrollTop = logEl.scrollHeight;
+    const MAX_BIO = 200;
+    const form = document.getElementById("profile-form");
+    const state = {
+      name: "Lee Seo-jun",
+      studentId: "2025123408",
+      major: "Software Engineering",
+      year: "2",
+      bio: "I like creating accessible interfaces and turning class projects into useful tools.",
+      photoUrl: "",
+      skills: ["HTML", "UI Design", "JavaScript"]
+    };
+    const errors = {};
+
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, (character) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[character]));
     }
-    const clearLog = document.getElementById('clear-log');
-    if (clearLog) clearLog.addEventListener('click', () => { logEl.textContent = ''; });
 
-    const RATINGS = [
-      { value: '5', label: 'â­â­â­â­â­' },
-      { value: '4', label: 'â­â­â­â­' },
-      { value: '3', label: 'â­â­â­' },
-    ];
-    const TOPICS = ['HTML', 'CSS', 'JavaScript', 'Git', 'React'];
-    const MAX_COMMENT = 300;
-    const INITIAL_FORM = { name: '', studentId: '', rating: '', topics: [], comments: '' };
+    function initials(value) {
+      const parts = value.trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return "SP";
+      return parts.length > 1
+        ? (parts[0][0] + parts[1][0]).toUpperCase()
+        : parts[0].slice(0, 2).toUpperCase();
+    }
 
-    let form = { ...INITIAL_FORM };
-    let errors = {};
-    let submittedName = '';
-    const formEl = document.getElementById('feedback');
-
-    // Build the radio buttons and checkboxes from the data arrays
-    document.getElementById('rating-error').insertAdjacentHTML('beforebegin', RATINGS.map((r) =>
-      `<label class="choice block"><input type="radio" name="rating" value="${r.value}"> <span aria-label="${r.value} stars">${r.label}</span></label>`).join(''));
-    document.getElementById('topics').insertAdjacentHTML('beforeend', TOPICS.map((topic) =>
-      `<label class="choice"><input type="checkbox" name="topic" value="${topic}"> ${topic}</label>`).join(''));
-
-    function validate() {
-      const errs = {};
-      if (!form.name.trim()) errs.name = 'Student name is required';
-      if (!form.studentId) errs.studentId = 'Student ID is required';
-      else if (!/^\d{8}$/.test(form.studentId)) errs.studentId = 'Student ID must be exactly 8 digits';
-      if (!form.rating) errs.rating = 'Please choose a rating';
-      return errs;
+    function renderYears() {
+      document.getElementById("year-options").innerHTML = ["1", "2", "3", "4"].map((year) => `
+        <label class="year-pill ${state.year === year ? "selected" : ""}">
+          <input type="radio" name="year" value="${year}" ${state.year === year ? "checked" : ""}>
+          Year ${year}
+        </label>`).join("");
     }
 
     function render() {
-      formEl.hidden = Boolean(submittedName);
-      document.getElementById('thanks').hidden = !submittedName;
-      document.getElementById('thanks-title').textContent = `Thank you, ${submittedName}!`;
+      document.getElementById("preview-name").textContent = state.name.trim() || "Student name";
+      document.getElementById("preview-meta").textContent =
+        `ID ${state.studentId || "2025XXXXXX"} · Year ${state.year}`;
+      document.getElementById("preview-major").textContent = state.major || "Choose a major";
 
-      // Controlled values
-      ['name', 'studentId', 'comments'].forEach((name) => {
-        const input = formEl.elements[name];
-        if (input.value !== form[name]) input.value = form[name];
+      const count = state.bio.length;
+      document.getElementById("bio-counter").textContent = `${count} / ${MAX_BIO}`;
+      document.getElementById("bio-counter").classList.toggle("near", count >= 180);
+      document.getElementById("preview-bio-count").textContent = `bio: ${count} / ${MAX_BIO}`;
+      document.getElementById("preview-bio").textContent = state.bio || "No introduction added yet.";
+
+      const avatar = document.getElementById("avatar");
+      avatar.innerHTML = state.photoUrl
+        ? `<img src="${esc(state.photoUrl)}" alt="${esc(state.name || "Student")}">`
+        : esc(initials(state.name));
+
+      document.getElementById("tags").innerHTML = state.skills.map((skill, index) => `
+        <span class="tag">${esc(skill)}
+          <button type="button" data-remove="${index}" aria-label="Remove ${esc(skill)}">×</button>
+        </span>`).join("");
+      document.getElementById("preview-tags").innerHTML =
+        state.skills.map((skill) => `<span>#${esc(skill)}</span>`).join("");
+
+      Object.keys(errors).forEach((name) => {
+        const error = document.getElementById(`${name}-error`);
+        if (error) error.textContent = errors[name] || "";
+        const input = form.elements[name];
+        if (input) input.classList.toggle("invalid", Boolean(errors[name]));
       });
-      formEl.querySelectorAll('input[name="rating"]').forEach((radio) => { radio.checked = form.rating === radio.value; });
-      formEl.querySelectorAll('input[name="topic"]').forEach((box) => { box.checked = form.topics.includes(box.value); });
 
-      // Errors
-      ['name', 'studentId', 'rating'].forEach((name) => {
-        const message = errors[name] || '';
-        const errorEl = document.getElementById(`${name}-error`);
-        errorEl.textContent = message;
-        errorEl.hidden = !message;
-        if (name !== 'rating') formEl.elements[name].classList.toggle('invalid', Boolean(message));
-      });
-
-      // Live comment count
-      const remaining = MAX_COMMENT - form.comments.length;
-      const count = document.getElementById('comment-count');
-      count.textContent = `${form.comments.length} / ${MAX_COMMENT}`;
-      count.classList.toggle('low', remaining < 30);
-
-      // Bonus: disable submit while any required field is empty
-      document.getElementById('submit').disabled = !form.name.trim() || !form.studentId || !form.rating;
+      renderYears();
     }
 
-    // One handler for text, number, radio and textarea inputs
-    function handleChange(e) {
-      const { name, value, checked } = e.target;
-      if (name === 'topic') {
-        // Checkboxes: add or remove the topic from the array
-        const others = form.topics.filter((t) => t !== value);
-        form = { ...form, topics: checked ? [...others, value] : others };
+    form.addEventListener("input", (event) => {
+      const { name, value } = event.target;
+      if (!name) return;
+      if (name === "studentId") {
+        state.studentId = value.replace(/\D/g, "").slice(0, 10);
+        event.target.value = state.studentId;
+      } else if (name === "bio") {
+        state.bio = value.slice(0, MAX_BIO);
+        event.target.value = state.bio;
       } else {
-        const newValue = name === 'comments' ? value.slice(0, MAX_COMMENT) : value;
-        form = { ...form, [name]: newValue };
-        if (errors[name]) errors = { ...errors, [name]: '' };
+        state[name] = value;
       }
-      render();
-    }
-
-    formEl.addEventListener('input', handleChange);
-    formEl.addEventListener('change', handleChange);
-
-    formEl.addEventListener('submit', (e) => {
-      e.preventDefault(); // stop the page reloading
-      const errs = validate();
-      if (Object.keys(errs).length > 0) { errors = errs; render(); return; }
-      log('Feedback submitted:', form);
-      submittedName = form.name.trim();
-      form = { ...INITIAL_FORM, topics: [] };
-      errors = {};
+      if (errors[name]) {
+        errors[name] = "";
+        document.getElementById(`${name}-error`).textContent = "";
+        event.target.classList.remove("invalid");
+      }
+      document.getElementById("save-status").classList.remove("show");
       render();
     });
 
-    document.getElementById('again').addEventListener('click', () => { submittedName = ''; render(); });
+    form.addEventListener("change", (event) => {
+      const { name, value } = event.target;
+      if (name === "major" || name === "year") {
+        state[name] = value;
+        if (errors[name]) errors[name] = "";
+        render();
+      }
+    });
+
+    document.getElementById("photo").addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.photoUrl = reader.result;
+        render();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function addSkill() {
+      const input = document.getElementById("skill-input");
+      const skill = input.value.trim();
+      if (skill && !state.skills.some((item) => item.toLowerCase() === skill.toLowerCase())) {
+        state.skills.push(skill);
+        input.value = "";
+        render();
+      }
+    }
+
+    document.getElementById("add-skill").addEventListener("click", addSkill);
+    document.getElementById("skill-input").addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        addSkill();
+      }
+    });
+    document.getElementById("tags").addEventListener("click", (event) => {
+      if (event.target.dataset.remove !== undefined) {
+        state.skills.splice(Number(event.target.dataset.remove), 1);
+        render();
+      }
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      Object.keys(errors).forEach((key) => delete errors[key]);
+
+      if (!state.name.trim()) errors.name = "Please enter a full name.";
+      if (!state.studentId) {
+        errors.studentId = "Please enter a student ID.";
+      } else if (!/^\d{10}$/.test(state.studentId)) {
+        errors.studentId = "Student ID must contain exactly 10 digits.";
+      }
+      if (!state.major) errors.major = "Please select a major.";
+      if (!state.year) errors.year = "Please select an academic year.";
+      if (!state.bio.trim()) errors.bio = "Please add a short introduction.";
+
+      if (Object.keys(errors).length) {
+        render();
+        document.getElementById("save-status").classList.remove("show");
+        return;
+      }
+      render();
+      document.getElementById("save-status").classList.add("show");
+    });
 
     render();
   </script>

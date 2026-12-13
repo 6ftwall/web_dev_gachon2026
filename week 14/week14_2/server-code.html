@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server Source | Week 14.2</title>
+  <style>
+    * { box-sizing:border-box; }
+    body { margin:0; padding:38px 20px; color:#172033; background:#f3f7f6; font:16px/1.55 system-ui,sans-serif; }
+    main { width:min(860px,100%); margin:auto; }
+    .eyebrow { color:#0f766e; font-weight:850; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:8px 0 20px; }
+    pre { margin:0; padding:20px; border-radius:14px; background:#10202a; color:#d9f4ed; overflow:auto; font:.85rem/1.55 ui-monospace,monospace; }
+    .back { display:inline-block; margin-bottom:16px; color:#115e59; font-weight:750; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="homework_node_server.html">← Back to server dashboard</a>
+    <p class="eyebrow">Week 14.2 · Homework Source</p>
+    <h1>server.js</h1>
+    <pre><code>const http = require("http");
+const fs = require("fs");
+const path = require("path");
+
+const host = "127.0.0.1";
+const port = 3000;
+const startedAt = Date.now();
+
+const server = http.createServer((request, response) => {
+  if (request.url === "/api/status") {
+    response.writeHead(200, {
+      "Content-Type": "application/json"
+    });
+    response.end(JSON.stringify({
+      online: true,
+      message: "Node.js server is running.",
+      uptimeSeconds: Math.floor((Date.now() - startedAt) / 1000)
+    }));
+    return;
+  }
+
+  if (request.url === "/" || request.url === "/server.html") {
+    response.writeHead(200, {
+      "Content-Type": "text/html; charset=utf-8"
+    });
+    fs.createReadStream(path.join(__dirname, "homework_node_server.html"))
+      .pipe(response);
+    return;
+  }
+
+  response.writeHead(404, { "Content-Type": "text/plain" });
+  response.end("Not found");
+});
+
+server.listen(port, host, () => {
+  console.log(`Server running at http://${host}:${port}`);
+});</code></pre>
+  </main>
+</body>
+</html>

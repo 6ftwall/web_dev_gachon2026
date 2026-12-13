@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice 4 | HTML5 Validation</title>
+  <style>
+    body { max-width: 560px; margin: 30px auto; padding: 20px; font-family: Arial, sans-serif; }
+    label { display: block; margin-top: 12px; font-weight: 700; }
+    input { box-sizing: border-box; margin-top: 5px; padding: 8px; }
+  </style>
+</head>
+<body>
+  <h1>HTML5 Validation Attributes</h1>
+  <p>Try invalid values and submit the form.</p>
+  <form action="#" method="get">
+    <fieldset>
+      <legend>Validation demo</legend>
+      <label for="username">Name (required)</label>
+      <input type="text" id="username" required>
+      <label for="nickname">Nickname (8–20 characters)</label>
+      <input type="text" id="nickname" minlength="8" maxlength="20" required>
+      <label for="age">Age (1–100)</label>
+      <input type="number" id="age" min="1" max="100" required>
+      <label for="score">Score (increments of 5)</label>
+      <input type="number" id="score" min="0" max="100" step="5" required>
+      <label for="sid">Student ID (9 digits)</label>
+      <input type="text" id="sid" pattern="[0-9]{9}" title="Enter your 9-digit student ID" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+      <div><button type="submit">Validate form</button> <button type="reset">Reset</button></div>
+    </fieldset>
+  </form>
+  <h2>Key points</h2>
+  <ul>
+    <li><code>required</code>: field cannot be empty.</li>
+    <li><code>minlength</code>/<code>maxlength</code>: control text length.</li>
+    <li><code>min</code>/<code>max</code>: control number limits.</li>
+    <li><code>step</code>: controls number increments.</li>
+    <li><code>pattern</code>: requires a regular-expression match.</li>
+  </ul>
+</body>
+</html>

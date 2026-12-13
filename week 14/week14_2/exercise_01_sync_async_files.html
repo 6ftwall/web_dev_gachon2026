@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exercise 1 | Sync vs Async Files</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 38px 20px; color: #172033; background: #f3f7f6; font: 16px/1.55 system-ui, sans-serif; }
+    main { width: min(820px, 100%); margin: auto; }
+    .eyebrow { color: #0f766e; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 8px 0 20px; }
+    .card { padding: 24px; border: 1px solid #dbe4f0; border-radius: 16px; background: #fff; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    pre { margin: 0; padding: 14px; border-radius: 10px; background: #10202a; color: #d9f4ed; overflow: auto; }
+    .demo { margin-top: 16px; }
+    .demo button { margin: 4px 6px 4px 0; padding: 8px 13px; border: 1px solid #0f766e; border-radius: 8px; color: #fff; background: #0f766e; font: 700 inherit; cursor: pointer; }
+    .demo button.sec { color: #334155; background: #fff; border-color: #cbd5e1; }
+    .log { min-height: 100px; margin-top: 12px; padding: 12px; border-radius: 8px; background: #10202a; color: #d9f4ed; font: .82rem/1.55 ui-monospace, monospace; white-space: pre-wrap; }
+    @media (max-width: 620px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Week 14.2 · Exercise 1</p>
+    <h1>readFileSync compared with readFile</h1>
+    <section class="card">
+      <p><code>readFileSync</code> blocks the event loop until the read finishes. <code>readFile</code> starts in the background and lets Node continue other work.</p>
+      <div class="grid">
+        <pre>// Blocking
+const data = fs.readFileSync("notes.txt");
+console.log("File loaded");</pre>
+        <pre>// Non-blocking
+fs.readFile("notes.txt", "utf8",
+  (error, data) => {
+    console.log(data);
+  });</pre>
+      </div>
+      <div class="demo">
+        <button id="sync">Simulate synchronous read</button>
+        <button class="sec" id="async">Simulate asynchronous read</button>
+        <div class="log" id="log" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const log = document.getElementById("log");
+    document.getElementById("sync").addEventListener("click", () => {
+      log.textContent = "1. Start\n2. Wait until file is complete\n3. File received\n4. Continue";
+    });
+    document.getElementById("async").addEventListener("click", () => {
+      log.textContent = "1. Start\n3. Continue while I/O runs";
+      setTimeout(() => { log.textContent += "\n2. Callback receives the file"; }, 650);
+    });
+  </script>
+</body>
+</html>

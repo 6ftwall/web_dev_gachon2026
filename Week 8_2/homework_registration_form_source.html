@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homework | JavaScript Registration Validation</title>
+  <link rel="stylesheet" href="homework.css">
+</head>
+<body>
+  <main>
+    <h1>Student Registration</h1>
+    <form id="registration-form" novalidate>
+      <fieldset>
+        <legend>Student information</legend>
+        <label for="student-name">Full name</label>
+        <input type="text" id="student-name" name="student_name" required minlength="2" maxlength="50" placeholder="Enter full name" aria-describedby="student-name-error" aria-invalid="false">
+        <span id="student-name-error" class="error" aria-live="polite"></span>
+
+        <label for="student-id">Student ID</label>
+        <input type="text" id="student-id" name="student_id" required pattern="\d{9}" inputmode="numeric" placeholder="123456789" aria-describedby="student-id-error" aria-invalid="false">
+        <span id="student-id-error" class="error" aria-live="polite"></span>
+
+        <label for="gachon-email">Gachon email</label>
+        <input type="email" id="gachon-email" name="gachon_email" required placeholder="name@gachon.ac.kr" aria-describedby="gachon-email-error" aria-invalid="false">
+        <span id="gachon-email-error" class="error" aria-live="polite"></span>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required minlength="8" placeholder="At least 8 characters" aria-describedby="password-error" aria-invalid="false">
+        <span id="password-error" class="error" aria-live="polite"></span>
+
+        <label for="confirm-password">Confirm password</label>
+        <input type="password" id="confirm-password" name="confirm_password" required placeholder="Re-enter password" aria-describedby="confirm-password-error" aria-invalid="false">
+        <span id="confirm-password-error" class="error" aria-live="polite"></span>
+      </fieldset>
+      <button type="submit" id="submit-button" disabled>Submit</button>
+      <div id="success" role="status" aria-live="polite"></div>
+    </form>
+  </main>
+  <script>
+    const form = document.getElementById("registration-form");
+    const submitButton = document.getElementById("submit-button");
+    const success = document.getElementById("success");
+    const fields = [
+      document.getElementById("student-name"),
+      document.getElementById("student-id"),
+      document.getElementById("gachon-email"),
+      document.getElementById("password"),
+      document.getElementById("confirm-password")
+    ];
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirm-password");
+
+    function checkPasswordMatch() {
+      if (!confirmPassword.value) {
+        confirmPassword.setCustomValidity("");
+      } else if (confirmPassword.value !== password.value) {
+        confirmPassword.setCustomValidity("Passwords do not match.");
+      } else {
+        confirmPassword.setCustomValidity("");
+      }
+    }
+
+    function showFieldState(field) {
+      const error = document.getElementById(field.getAttribute("aria-describedby"));
+      const valid = field.validity.valid;
+      field.setAttribute("aria-invalid", String(!valid));
+      if (valid) {
+        error.textContent = "";
+      } else if (field.validity.valueMissing) {
+        error.textContent = "This field is required.";
+      } else if (field.validity.patternMismatch) {
+        error.textContent = "Student ID must contain exactly 9 digits.";
+      } else if (field.validity.typeMismatch) {
+        error.textContent = "Please enter a valid Gachon email address.";
+      } else if (field.validity.tooShort) {
+        error.textContent = "This value is too short.";
+      } else if (field.validity.customError) {
+        error.textContent = field.validationMessage;
+      } else {
+        error.textContent = "Please check this field.";
+      }
+    }
+
+    function updateForm() {
+      checkPasswordMatch();
+      fields.forEach(showFieldState);
+      submitButton.disabled = !form.checkValidity();
+    }
+
+    fields.forEach((field) => {
+      field.addEventListener("input", () => {
+        success.textContent = "";
+        updateForm();
+      });
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      updateForm();
+      const firstInvalid = fields.find((field) => !field.checkValidity());
+      if (firstInvalid) {
+        firstInvalid.focus();
+        return;
+      }
+      success.textContent = "Registration successful! Your form is valid.";
+      form.reset();
+      updateForm();
+    });
+    updateForm();
+  </script>
+</body>
+</html>

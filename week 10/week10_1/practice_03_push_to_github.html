@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice 3 | Publish to GitHub</title>
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    .steps { display: grid; gap: 12px; padding-left: 22px; }
+    pre { overflow-x: auto; padding: 16px; border-radius: 10px; color: #e7edf5; background: #1d2735; font: .9rem/1.6 ui-monospace, Consolas, monospace; }
+    .note { padding: 12px 15px; border-left: 4px solid var(--accent); background: var(--panel); }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <button class="back-button" type="button" onclick="history.back()">Back</button>
+  <header class="site-header"><div class="header-inner">
+    <p class="eyebrow">Week 10.1 · Practice 3</p>
+    <h1>Publish a Repository</h1>
+    <p class="intro">Connect a local Git project to GitHub and publish its main branch.</p>
+  </div></header>
+  <main id="main-content" tabindex="-1">
+    <section class="resource-panel">
+      <h2>Workflow</h2>
+      <ol class="steps">
+        <li>Create an empty repository on GitHub and copy its HTTPS address.</li>
+        <li>Add it as the <code>origin</code> remote and check the URL.</li>
+        <li>Push the current branch and set its upstream tracking branch.</li>
+      </ol>
+      <pre><code>git remote add origin https://github.com/your-name/your-repository.git
+git remote -v
+git branch -M main
+git push -u origin main
+git status -sb</code></pre>
+      <p class="note"><strong>Check your work:</strong> open the remote repository and confirm the committed files are present. Replace the example URL with your own repository address.</p>
+      <p><a href="https://github.com/6ftwall/portfolio" target="_blank" rel="noopener noreferrer">My personal portfolio repository ↗</a></p>
+    </section>
+    <p><a href="index.html">Back to Week 10.1 overview</a></p>
+  </main>
+  <footer>Goh Qi Long Jaren · Web Programming · 2026</footer>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Challenge | Grade Calculator</title>
+  <style>
+    :root { --ink:#172033; --muted:#65718a; --line:#e2e8f0; --teal:#0f766e; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; padding:36px 20px; color:var(--ink); background:radial-gradient(circle at 12% 0,#ccfbf1,transparent 34rem),#f3f6fb; font:16px/1.5 system-ui,sans-serif; }
+    main { width:min(1050px,100%); margin:auto; }
+    .eyebrow { margin:0 0 8px; color:var(--teal); font-size:.75rem; font-weight:850; letter-spacing:.12em; text-transform:uppercase; }
+    h1 { margin:0; font-size:clamp(2rem,5vw,3rem); }
+    .intro { color:var(--muted); }
+    .toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:20px 0 12px; padding:16px; border:1px solid var(--line); border-radius:16px; background:#fff; }
+    .toolbar p { margin:0; color:var(--muted); }
+    .toolbar button,.toolbar label { display:inline-block; padding:9px 13px; border:1px solid var(--teal); border-radius:8px; color:#fff; background:var(--teal); font:700 inherit; cursor:pointer; }
+    .toolbar button.sec { color:#334155; background:#fff; border-color:var(--line); }
+    .file { position:absolute; width:1px; height:1px; overflow:hidden; }
+    .summary { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:12px 0 16px; }
+    .summary article { padding:16px; border:1px solid var(--line); border-radius:14px; background:#fff; }
+    .summary span { display:block; color:var(--muted); font-size:.82rem; }
+    .summary strong { font-size:1.45rem; }
+    .table { overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:#fff; }
+    table { width:100%; border-collapse:collapse; }
+    th,td { padding:12px 14px; border-bottom:1px solid #edf0f5; text-align:left; }
+    th { color:var(--muted); font-size:.75rem; text-transform:uppercase; }
+    tr:last-child td { border:0; }
+    .error { color:#b42318; font-weight:700; }
+    @media (max-width:650px) { .summary { grid-template-columns:1fr; } .toolbar { align-items:flex-start; flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">Week 14.2 · Challenge</p>
+    <h1>Student Grade Calculator</h1>
+    <p class="intro">Load a JSON array of students and calculate each person's score average.</p>
+    <div class="toolbar">
+      <p id="status">Using five sample students.</p>
+      <div>
+        <label for="file">Choose JSON</label>
+        <input class="file" id="file" type="file" accept=".json,application/json">
+        <button class="sec" id="sample" type="button">Reset sample</button>
+      </div>
+    </div>
+    <section class="summary" aria-label="Class summary">
+      <article><span>Students</span><strong id="count">—</strong></article>
+      <article><span>Class average</span><strong id="average">—</strong></article>
+      <article><span>Top student</span><strong id="top">—</strong></article>
+    </section>
+    <section class="table">
+      <table>
+        <thead><tr><th>Name</th><th>Score 1</th><th>Score 2</th><th>Score 3</th><th>Average</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </main>
+  <script>
+    const sample = [
+      {name:"Aiko Tanaka",scores:[88,92,85]},
+      {name:"Benjamin Lee",scores:[76,84,80]},
+      {name:"Chloe Nguyen",scores:[95,91,98]},
+      {name:"Daniel Kim",scores:[70,78,82]},
+      {name:"Emma Chen",scores:[89,86,93]}
+    ];
+    function avg(scores){return scores.reduce((a,b)=>a+b,0)/scores.length}
+    function validate(students){
+      if(!Array.isArray(students)||!students.length) throw new Error("JSON must contain a non-empty student array.");
+      students.forEach((student,index)=>{
+        if(!student.name||typeof student.name!=="string") throw new Error(`Student ${index+1} needs a name.`);
+        if(!Array.isArray(student.scores)||student.scores.length!==3||student.scores.some(score=>!Number.isFinite(score)||score<0||score>100)) throw new Error(`Student ${index+1} needs three scores from 0 to 100.`);
+      });
+      return students;
+    }
+    function render(students,message){
+      const rows=document.getElementById("rows");
+      rows.innerHTML="";
+      let sum=0,top=students[0],topAvg=avg(top.scores);
+      students.forEach((student)=>{
+        const studentAvg=avg(student.scores);sum+=studentAvg;
+        if(studentAvg>topAvg){top=student;topAvg=studentAvg}
+        const row=document.createElement("tr");
+        [student.name,...student.scores,`${studentAvg.toFixed(1)}%`].forEach((value)=>{
+          const cell=document.createElement("td");cell.textContent=value;row.appendChild(cell);
+        });
+        rows.appendChild(row);
+      });
+      document.getElementById("count").textContent=students.length;
+      document.getElementById("average").textContent=`${(sum/students.length).toFixed(1)}%`;
+      document.getElementById("top").textContent=top.name;
+      document.getElementById("status").textContent=message;
+      document.getElementById("status").className="";
+    }
+    document.getElementById("file").addEventListener("change",async(event)=>{
+      const file=event.target.files[0];if(!file)return;
+      try{render(validate(JSON.parse(await file.text())),`Loaded ${file.name}.`)}
+      catch(error){const status=document.getElementById("status");status.textContent=error.message;status.className="error"}
+    });
+    document.getElementById("sample").addEventListener("click",()=>render(sample,"Showing five sample students."));
+    render(sample,"Showing five sample students.");
+  </script>
+</body>
+</html>

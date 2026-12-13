@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice 5 | Labels and Accessibility</title>
+  <style>
+    body { max-width: 550px; margin: 30px auto; padding: 20px; font-family: Arial, sans-serif; }
+    label { display: block; margin-top: 15px; }
+    input { padding: 10px; margin-top: 5px; }
+    fieldset { margin-bottom: 20px; padding: 15px; }
+  </style>
+</head>
+<body>
+  <h1>Labels and Accessibility</h1>
+  <p>Click each label to focus its input.</p>
+  <form action="#" method="get">
+    <fieldset>
+      <legend>Method 1: <code>for</code> and <code>id</code></legend>
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="Enter username">
+    </fieldset>
+    <fieldset>
+      <legend>Method 2: wrapped input</legend>
+      <label>Email <input type="email" name="email" placeholder="name@example.com"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Incorrect: placeholder only</legend>
+      <input type="text" name="nickname" placeholder="Enter nickname">
+      <p>This input has no proper label.</p>
+    </fieldset>
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>
